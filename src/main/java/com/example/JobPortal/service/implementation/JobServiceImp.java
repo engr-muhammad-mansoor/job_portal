@@ -10,8 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class JobServiceImp implements JobService {
-    @Autowired
+public class JobServiceImp /*implements JobService */{
+/*    @Autowired
     JobRepository jobRepository;
     @Autowired
     UserRepository userRepository;
@@ -61,8 +61,8 @@ public class JobServiceImp implements JobService {
 
         String incomingEmail= postJobModel.getEmail();
         //native Query
-        /*Role role= roleRepository.getRoleByEmail(incomingEmail);*/
-        UserRole userRole=userRoleRepository.findUserRoleByUser_email(incomingEmail);
+        *//*Role role= roleRepository.getRoleByEmail(incomingEmail);*//*
+   *//*     UserRole userRole=userRoleRepository.findUserRoleByUser_email(incomingEmail);
 
         if (userRole!=null && userRole.getRole().getRoleName().equals("Job_Poster"))
         {
@@ -78,12 +78,13 @@ public class JobServiceImp implements JobService {
         else
         {
             return "User Permission not allowed";
-        }
+        }*//*
+        return null;
     }
     @Override
     public String applyForJob(ApplyJobModel applyJobModel)
     {
-        String incomingEmail=applyJobModel.getEmail();
+    *//*    String incomingEmail=applyJobModel.getEmail();
         Long incomingJobId=applyJobModel.getJobId();
         UserRole userRole=userRoleRepository.findUserRoleByUser_email(incomingEmail);
         Job job=jobRepository.findJobById(incomingJobId);
@@ -102,7 +103,8 @@ public class JobServiceImp implements JobService {
         }else
         {
             return "Something went Wrong";
-        }
+        }*//*
+        return null;
     }
     @Override
     public String removeJob(Long jobId){
@@ -119,9 +121,9 @@ public class JobServiceImp implements JobService {
 
     @Override
     public List<ViewUserJobmodel> showUserJob(ViewUserJobmodel viewUserJobmodel){
-        UserRole userRole= userRoleRepository.findUserRoleByUser_email(viewUserJobmodel.getEmail());
+    *//*    UserRole userRole= userRoleRepository.findUserRoleByUser_email(viewUserJobmodel.getEmail());
         List<ViewUserJobmodel> listOfUserPostJobs= new ArrayList<>();
-        List<PostJob> listOfPostJob=  postJobRepository.findAllPostJobByUser_email(viewUserJobmodel.getEmail());
+        List<PostJob> listOfPostJob=  postJobRepository.findAllPostJobByCompany_userId(userRole.getId());
         if (listOfPostJob!=null && userRole.getUser()!=null && userRole.getRole().getRoleName().equals("Job_Poster")) {
             for (PostJob postJob : listOfPostJob) {
                 listOfUserPostJobs.add(new ViewUserJobmodel().assemble(postJob));
@@ -130,11 +132,12 @@ public class JobServiceImp implements JobService {
         } else  {
             return listOfUserPostJobs;
         }
-        return listOfUserPostJobs;
+        return listOfUserPostJobs;*//*
+        return null;
     }
 @Override
     public List<ViewApplyJobModel> showAppliedJob(ViewApplyJobModel viewApplyJobModel){
-        UserRole userRole= userRoleRepository.findUserRoleByUser_email(viewApplyJobModel.getEmail());
+*//*        UserRole userRole= userRoleRepository.findUserRoleByUser_email(viewApplyJobModel.getEmail());
         List<ViewApplyJobModel> listViewApplyJobModel= new ArrayList<>();
         List<ApplyJob> listOfApplyJob=  applyJobRepository.findAllApplyJobByUser_Email(viewApplyJobModel.getEmail());
         if (listOfApplyJob!=null && userRole.getUser()!=null && userRole.getRole().getRoleName().equals("Job_Seeker") ){
@@ -143,7 +146,8 @@ public class JobServiceImp implements JobService {
 
             }
         }
-        return listViewApplyJobModel;
+        return listViewApplyJobModel;*//*
+    return null;
     }
 
 
@@ -153,11 +157,11 @@ public class JobServiceImp implements JobService {
         UserRole userRole=userRoleRepository.findUserRoleByUser_email("farazhaider300@gmail.com");
         if(userRole!=null)
         {
-            return userRole.getRole().getId()+" "+ userRole.getRole().getRoleName();
+           *//* return userRole.getRole().getId()+" "+ userRole.getRole().getRoleName();*//*
         }else {
             return "No Data Found";
         }
-
-    }
+return null;
+    }*/
 
 }

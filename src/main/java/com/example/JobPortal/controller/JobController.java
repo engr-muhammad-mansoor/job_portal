@@ -4,13 +4,12 @@ import com.example.JobPortal.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collection;
 import java.util.List;
 
 @RestController
 @RequestMapping(path = "home")
 public class JobController {
-    @Autowired
+  /*@Autowired
     private JobService JobService;
 
 
@@ -51,5 +50,6 @@ public class JobController {
     @GetMapping(path = "view/appliedJob")
     public List<ViewApplyJobModel> showApplyJob(@RequestBody ViewApplyJobModel viewApplyJobModel){
         return JobService.showAppliedJob(viewApplyJobModel);
-    }
+    }*/
+
 }

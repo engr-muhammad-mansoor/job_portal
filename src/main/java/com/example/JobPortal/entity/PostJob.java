@@ -11,12 +11,8 @@ public class PostJob {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
-
-    //Creating relation between userRole and job
     @ManyToOne
-    private User user;
-
-    //Creating relation between post job and job
+    private Company company;
     @ManyToOne
     private Job job;
 

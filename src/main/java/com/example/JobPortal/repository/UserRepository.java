@@ -13,4 +13,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     public User findByEmailAndPassword (String incomingEmail, String incomingPassword);
 
+
 }

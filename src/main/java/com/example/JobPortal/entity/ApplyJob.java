@@ -15,8 +15,8 @@ public class ApplyJob {
     private Date date;
     //Creating relation between UserRole and apply jobs
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+    @JoinColumn(name = "company_id")
+    private Company company;
 
     //Creating relation between apply job and job
     @ManyToOne

@@ -18,16 +18,12 @@ public class User {
     private String email;
     @Column(name = "password")
     private String password;
-    @Column(name = "status")
-    private boolean status;
-    @OneToMany(mappedBy = "user")
-    private List<UserRole> userRole;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "role_id")
+    private Role role;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "Company_id")
+    private Company company;
 
-    //Creating job_seeker relation
-    @OneToMany(mappedBy = "user")
-    private List<ApplyJob> applyJob;
 
-    //Creating relation between user and post job
-    @OneToMany(mappedBy = "user")
-    private List<PostJob>postJobs;
 }

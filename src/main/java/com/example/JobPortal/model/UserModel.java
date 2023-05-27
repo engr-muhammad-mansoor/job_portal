@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 public class UserModel {
    /* @Autowired
     private  BCryptPasswordEncoder passwordEncoder;*/
-    private Long id;
+
     private String firstName;
     private String lastName;
     private String email;
@@ -31,13 +31,10 @@ public class UserModel {
     // Convert model to entity
     public User dissemble() {
         User user = new User();
-        user.setId(this.id);
         user.setEmail(this.email);
         user.setFirstName(this.firstName);
         user.setLastName(this.lastName);
-       /* System.out.println(this.password);
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();*/
-        user.setPassword(/*passwordEncoder.encode(this.password)*/ this.password);
+        user.setPassword(this.password);
         return user;
 
     }

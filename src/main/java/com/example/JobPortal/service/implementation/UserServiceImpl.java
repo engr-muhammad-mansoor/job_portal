@@ -1,32 +1,32 @@
 package com.example.JobPortal.service.implementation;
+import com.example.JobPortal.entity.Company;
 import com.example.JobPortal.entity.Role;
 import com.example.JobPortal.entity.User;
 import com.example.JobPortal.entity.UserRole;
+import com.example.JobPortal.model.RegisterCompanyModel;
 import com.example.JobPortal.model.UserLoginModel;
 import com.example.JobPortal.model.UserModel;
-import com.example.JobPortal.repository.JobRepository;
-import com.example.JobPortal.repository.RoleRepository;
-import com.example.JobPortal.repository.UserRepository;
-import com.example.JobPortal.repository.UserRoleRepository;
+import com.example.JobPortal.repository.*;
 import com.example.JobPortal.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
 @Service
-public class UserServiceimpl implements UserService {
+public class UserServiceImpl implements UserService {
 
-  /*  @Autowired
-    BCryptPasswordEncoder passwordEncoder;*/
+
     @Autowired
     public UserRepository userRepository;
     @Autowired
     public RoleRepository roleRepository;
 
-    @Autowired
-    public UserRoleRepository userRoleRepository;
+/*    @Autowired
+    public UserRoleRepository userRoleRepository;*/
     @Autowired
     public JobRepository jobRepository;
+    @Autowired
+    public CompanyRepository companyRepository;
     @Override
     public String saveuser(UserModel userModel) {
 
@@ -40,10 +40,10 @@ public class UserServiceimpl implements UserService {
             role.setId(userModel.getRoleid());
             User user=new User();
             user=userRepository.save(userModel.dissemble());
-            UserRole userRole = new UserRole();
+      /*      UserRole userRole = new UserRole();
             userRole.setRole(role);
             userRole.setUser(user);
-            userRoleRepository.save(userRole);
+            userRoleRepository.save(userRole);*/
             return "User saved successfully!";
         }
     }
@@ -60,6 +60,26 @@ public class UserServiceimpl implements UserService {
             return "No User Found...";
 
         }
+    }
+    @Override
+    public String isCompanyRegistered(RegisterCompanyModel registerCompanyModel) {
+        String incomingEmail = registerCompanyModel.getEmail();
+        String incomingCompanyName= registerCompanyModel.getCompanyName();
+        User userExist = userRepository.findUserByEmail(incomingEmail);
+        Company companyExist= companyRepository.findCompanyByName(incomingCompanyName);
+        if (userExist != null || companyExist != null) {
+            return "User already exist with same email id!";
+        } else {
+            Company company=new Company();
+            company.setName(incomingCompanyName);
+            companyRepository.save(company);
+            Role role=new Role();
+            role.setId(registerCompanyModel.getRoleid());
+            User user=new User();
+            user= userRepository.save(registerCompanyModel.dissemble());
+            return "Register successfully";
+        }
+
     }
 }
 

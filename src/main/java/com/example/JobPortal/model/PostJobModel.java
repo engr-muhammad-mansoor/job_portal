@@ -16,9 +16,7 @@ public class PostJobModel {
     private long salary;
     private String address;
     private String email;
-    private String company;
-
-    // convert Entity object into UI/model  object
+  private CompanyModel companyModel;
     public PostJobModel assemble(Job job){
         PostJobModel postJobModel =new PostJobModel();
         postJobModel.setTitle(job.getTitle());
@@ -28,15 +26,12 @@ public class PostJobModel {
         return postJobModel;
     }
 
-    // convert UI/model object into entity object
     public Job dissemble(){
         Job job=new Job();
         job.setTitle(this.title);
         job.setDescription(this.description);
         job.setAddress(this.address);
         job.setSalary(this.salary);
-        job.setCompany(this.company);
-
         return job;
     }
 

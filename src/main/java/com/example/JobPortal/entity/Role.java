@@ -16,6 +16,6 @@ public class Role {
     @Column(name = "role_name")
     private String roleName;
     @OneToMany(mappedBy = "role")
-    private List<UserRole> userRoles;
+    private List<User> user;
 
 }
