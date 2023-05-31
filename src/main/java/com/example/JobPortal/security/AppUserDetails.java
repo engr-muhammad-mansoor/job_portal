@@ -1,12 +1,7 @@
 package com.example.JobPortal.security;
 
-import com.example.JobPortal.entity.Role;
-import com.example.JobPortal.entity.UserRole;
-import com.example.JobPortal.model.UserLoginModel;
 /*import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;*/
-
-import java.util.stream.Collectors;
 
 public class AppUserDetails /*extends User*/ {
   /*  private UserLoginModel userLoginModel;

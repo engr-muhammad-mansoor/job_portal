@@ -1,5 +1,6 @@
 package com.example.JobPortal.model;
 
+import com.example.JobPortal.entity.ApplyJob;
 import com.example.JobPortal.entity.Job;
 import lombok.Data;
 
@@ -7,20 +8,13 @@ import java.util.Date;
 @Data
 public class ViewApplyJobModel {
     private String title;
-    private String description;
-    private Date date;
-    private long salary;
-    private String address;
-    private String email;
+    private java.time.LocalDateTime date;
     private String company;
-    public ViewApplyJobModel assemble(Job job){
+    public ViewApplyJobModel assemble(ApplyJob applyJob){
         ViewApplyJobModel viewApplyJobModel=new ViewApplyJobModel();
-        viewApplyJobModel.setTitle(job.getTitle());
-        viewApplyJobModel.setDescription(job.getDescription());
-        viewApplyJobModel.setAddress(job.getAddress());
-        viewApplyJobModel.setSalary(job.getSalary());
-        viewApplyJobModel.setDate(job.getDate());
-        viewApplyJobModel.setCompany(job.getCompany());
+        viewApplyJobModel.setTitle(applyJob.getJob().getTitle());
+        viewApplyJobModel.setDate(applyJob.getJob().getDate());
+        viewApplyJobModel.setCompany(applyJob.getJob().getCompany());
         return viewApplyJobModel;
     }
 }

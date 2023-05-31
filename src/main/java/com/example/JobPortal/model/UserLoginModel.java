@@ -1,12 +1,6 @@
 package com.example.JobPortal.model;
 
-import com.example.JobPortal.entity.User;
-import com.example.JobPortal.entity.UserRole;
 import lombok.Data;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Data
 public class UserLoginModel {

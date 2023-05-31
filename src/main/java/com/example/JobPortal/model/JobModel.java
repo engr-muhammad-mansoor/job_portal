@@ -9,7 +9,7 @@ public class JobModel {
 
     private String title;
     private String description;
-    private Date date;
+    private java.time.LocalDateTime date;
     private long salary;
     private String address;
 
@@ -20,8 +20,10 @@ public class JobModel {
       jobModel.setTitle(job.getTitle());
       jobModel.setDescription(job.getDescription());
       jobModel.setAddress(job.getAddress());
+      jobModel.setDate(job.getDate());
       jobModel.setSalary(job.getSalary());
       return jobModel;
     }
+
 
 }

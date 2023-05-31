@@ -22,7 +22,7 @@ public class AdminService {
     public UserRepository userRepository;
     public String addCompany(CompanyModel companyModel){
         String incomingCompanyName=companyModel.getCompanyName();
-        Company isCompanyExist= companyRepository.findCompanyByName(incomingCompanyName);
+        Company isCompanyExist= companyRepository.findCompanyByNameIgnoreCase(incomingCompanyName);
         if(isCompanyExist!=null){
             return "Company Already Exist";
         }else {
@@ -33,7 +33,7 @@ public class AdminService {
     }
     public String addCompanyAdmin(AdminModel adminModel){
         String incomingCompanyName= adminModel.getCompanyModel().getCompanyName();
-        Company isCompanyExist=companyRepository.findCompanyByName(incomingCompanyName);
+        Company isCompanyExist=companyRepository.findCompanyByNameIgnoreCase(incomingCompanyName);
         String incomingUserEmail= adminModel.getEmail();
         Role checkRole=roleRepository.findByRoleName(adminModel.getRoleModel().getRoleName());
         User isUserAlreadyExist=userRepository.findUserByEmail(incomingUserEmail);

@@ -1,13 +1,8 @@
 package com.example.JobPortal.configuration;
 
-import com.example.JobPortal.entity.User;
-import com.example.JobPortal.entity.UserRole;
 /*import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;*/
-
-import java.util.Collection;
-import java.util.List;
 
 public class CustomUserDetails /*implements UserDetails*/ {
     /*private UserRole userRole;

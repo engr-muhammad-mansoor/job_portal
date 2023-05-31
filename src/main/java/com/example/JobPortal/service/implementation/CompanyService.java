@@ -3,9 +3,13 @@ package com.example.JobPortal.service.implementation;
 import com.example.JobPortal.entity.*;
 import com.example.JobPortal.model.CompanyUserModel;
 import com.example.JobPortal.model.PostJobModel;
+import com.example.JobPortal.model.ViewPostedJobmodel;
 import com.example.JobPortal.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class CompanyService {
@@ -64,4 +68,17 @@ public class CompanyService {
             return "User Permission not allowed";
         }
     }
+    public List<ViewPostedJobmodel> showPostedJob(Long id) throws Exception {
+        List<ViewPostedJobmodel> listOfPostedJobs= new ArrayList<>();
+        List<PostJob> listOfPostJob = postJobRepository.findPostJobByCompany_Id(id);
+        if (listOfPostJob!=null ) {
+            for (PostJob postJob : listOfPostJob) {
+                listOfPostedJobs.add(new ViewPostedJobmodel().assemble(postJob));
+            }
+            return listOfPostedJobs;
+            }else{
+            throw new Exception("No Job Found");
+        }
+    }
+
 }

@@ -2,6 +2,7 @@ package com.example.JobPortal.entity;
 import lombok.Data;
 import jakarta.persistence.*;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Data
@@ -12,7 +13,7 @@ public class ApplyJob {
     @Column(name = "id")
     private Long id;
     @Column(name = "date")
-    private Date date;
+    private java.time.LocalDateTime date;
     //Creating relation between UserRole and apply jobs
     @ManyToOne
     @JoinColumn(name = "company_id")
@@ -22,4 +23,7 @@ public class ApplyJob {
     @ManyToOne
     @JoinColumn(name = "job_id")
     private Job job;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id")
+    private User user;
 }

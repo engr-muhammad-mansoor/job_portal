@@ -2,6 +2,9 @@ package com.example.JobPortal.controller;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,47 +12,36 @@ import java.util.List;
 @RestController
 @RequestMapping(path = "home")
 public class JobController {
-  /*@Autowired
+  @Autowired
     private JobService JobService;
 
 
-    @GetMapping(path = "findjob")
-    public List<JobModel> showAllJobs() {
-        return JobService.showAllJobs();
+    @GetMapping(path = "jobs")
+    public ResponseEntity <List<JobModel>> showAllJobs() {
+        return ResponseEntity
+                .ok()
+                .body(JobService.showAllJobs());
     }
 
-    @GetMapping(path = "findjob/{JobTitle}")
-    public List<JobModel> findJobByTitle(@PathVariable("JobTitle") String searchJob) {
-        return JobService.showAllJobsByTitle("%" + searchJob + "%");
+    @GetMapping(path = "findjob/{JobTitle}/{Address}")
+    public ResponseEntity<List<JobModel>> findJobByTitle(@PathVariable("JobTitle") String searchJob,String address) {
+        return ResponseEntity
+                .ok()
+                .body(JobService.showAllJobsByTitle(searchJob,address ));
     }
 
-    @GetMapping(path = "findjob/location/{Address}")
-    public List<JobModel> findByAddressContaining(@PathVariable("Address") String address) {
-        return JobService.showAllJobsByAddress("%" + address + "%");
-    }
-
-    @PostMapping(path = "postjob")
-    public String postJob(@RequestBody PostJobModel postJobModel) {
-
-        return JobService.postNewJob(postJobModel);
-    }
 
     @PostMapping(path = "applyjob")
-    public String applyForJob(@RequestBody ApplyJobModel applyJobModel) {
-        return JobService.applyForJob(applyJobModel);
+    public ResponseEntity<String> applyForJob(@RequestBody ApplyJobModel applyJobModel) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(JobService.applyForJob(applyJobModel));
     }
     @DeleteMapping(path = "job/{jobId}")
     public String deleteJobId(@PathVariable("jobId") Long jobId){
         return JobService.removeJob(jobId);
     }
-    @GetMapping(path = "view/postjob")
-    public List<ViewUserJobmodel> viewUserPostJob(@RequestBody ViewUserJobmodel viewUserJobmodel){
 
-        return JobService.showUserJob(viewUserJobmodel);
-    }
-    @GetMapping(path = "view/appliedJob")
-    public List<ViewApplyJobModel> showApplyJob(@RequestBody ViewApplyJobModel viewApplyJobModel){
-        return JobService.showAppliedJob(viewApplyJobModel);
-    }*/
+
 
 }

@@ -4,50 +4,51 @@ import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
 import com.example.JobPortal.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.ResourceAccessException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class JobServiceImp /*implements JobService */{
-/*    @Autowired
-    JobRepository jobRepository;
+public class JobServiceImp implements JobService {
     @Autowired
-    UserRepository userRepository;
+    private JobRepository jobRepository;
     @Autowired
-    RoleRepository roleRepository;
+    private UserRepository userRepository;
     @Autowired
-   UserRoleRepository userRoleRepository;
+    private RoleRepository roleRepository;
     @Autowired
-   ApplyJobRepository applyJobRepository;
+    private ApplyJobRepository applyJobRepository;
+    @Autowired
+    private CompanyRepository companyRepository;
     @Autowired
     private PostJobRepository postJobRepository;
 
+
     @Override
-    public List<JobModel> showAllJobs()
-    {
+    public List<JobModel> showAllJobs() {
         List<JobModel> jobModels = new ArrayList<>();
         for (Job job : jobRepository.findAll()) {
             jobModels.add(new JobModel().assemble(job));
         }
         return jobModels;
     }
-    @Override
-    public List<JobModel> showAllJobsByTitle(String searchJob)
-    {
 
+    @Override
+    public List<JobModel> showAllJobsByTitle(String searchJob,String address) {
         List<JobModel> jobModel = new ArrayList<>();
-        List<Job> listJobs = jobRepository.findByTitleLike(searchJob);
+        List<Job> listJobs = jobRepository.findByTitleContainingIgnoreCaseAndAddressContainingIgnoreCase(searchJob,address);
         for (Job job : listJobs ) {
             jobModel.add(new JobModel().assemble(job));
         }
         return jobModel;
     }
-    @Override
-    public List<JobModel> showAllJobsByAddress(String address)
-    {
 
+    @Override
+    public List<JobModel> showAllJobsByAddress(String address) {
         List<JobModel> jobModel = new ArrayList<>();
         List<Job> listJobs = jobRepository.findByAddressLike(address);
         for (Job job : listJobs ) {
@@ -56,112 +57,43 @@ public class JobServiceImp /*implements JobService */{
         return jobModel;
     }
     @Override
-    public String postNewJob(PostJobModel postJobModel){
+    public String applyForJob(ApplyJobModel applyJobModel) {
 
-
-        String incomingEmail= postJobModel.getEmail();
-        //native Query
-        *//*Role role= roleRepository.getRoleByEmail(incomingEmail);*//*
-   *//*     UserRole userRole=userRoleRepository.findUserRoleByUser_email(incomingEmail);
-
-        if (userRole!=null && userRole.getRole().getRoleName().equals("Job_Poster"))
-        {
-            Job job = jobRepository.save(postJobModel.dissemble());
-            PostJob postJob=new PostJob();
-            postJob.setUser(userRole.getUser());
-            postJob.setJob(job);
-            postJobRepository.save(postJob);
-
-
-            return "Job Post successfully";
-        }
-        else
-        {
-            return "User Permission not allowed";
-        }*//*
-        return null;
-    }
-    @Override
-    public String applyForJob(ApplyJobModel applyJobModel)
-    {
-    *//*    String incomingEmail=applyJobModel.getEmail();
+        String incomingEmail=applyJobModel.getEmail();
         Long incomingJobId=applyJobModel.getJobId();
-        UserRole userRole=userRoleRepository.findUserRoleByUser_email(incomingEmail);
-        Job job=jobRepository.findJobById(incomingJobId);
+        User user=userRepository.findUserByEmail(incomingEmail);
+        Role role=roleRepository.findRoleById(user.getRole().getId());
+        PostJob isPostJobExist=postJobRepository.findPostJobByJob_Id(incomingJobId);
         ApplyJob checkApplyAlready= applyJobRepository.findApplyJobByUser_EmailAndJob_Id(incomingEmail,incomingJobId);
-        if (checkApplyAlready!=null && userRole!=null && userRole.getRole().getRoleName().equals("Job_Seeker")  ){
+        if (checkApplyAlready!=null && role!=null && role.getRoleName().equals("Job_Seeker")){
 
             return "Already Applied";
         }
-        else if ( job!=null && userRole!=null && userRole.getRole().getRoleName().equals("Job_Seeker") )
+        else if ( isPostJobExist!=null && role!=null && role.getRoleName().equals("Job_Seeker"))
         {
             ApplyJob applyJob=new ApplyJob();
-            applyJob.setUser(userRole.getUser());
-            applyJob.setJob(job);
+            applyJob.setUser(user);
+            applyJob.setCompany(isPostJobExist.getCompany());
+            applyJob.setJob(isPostJobExist.getJob());
+            applyJob.setDate(LocalDateTime.parse(LocalDateTime.now().toString()));
             applyJobRepository.save(applyJob);
             return "Apply Successfully";
         }else
         {
             return "Something went Wrong";
-        }*//*
-        return null;
-    }
-    @Override
-    public String removeJob(Long jobId){
-
-
-        Job job= jobRepository.findJobById(jobId);
-        if (job!=null){
-            jobRepository.deleteById(jobId);
-            return job.getTitle()+" "+ "Deleted Successfully" ;
-        }else {
-            return "Enable to Delete";
         }
     }
 
     @Override
-    public List<ViewUserJobmodel> showUserJob(ViewUserJobmodel viewUserJobmodel){
-    *//*    UserRole userRole= userRoleRepository.findUserRoleByUser_email(viewUserJobmodel.getEmail());
-        List<ViewUserJobmodel> listOfUserPostJobs= new ArrayList<>();
-        List<PostJob> listOfPostJob=  postJobRepository.findAllPostJobByCompany_userId(userRole.getId());
-        if (listOfPostJob!=null && userRole.getUser()!=null && userRole.getRole().getRoleName().equals("Job_Poster")) {
-            for (PostJob postJob : listOfPostJob) {
-                listOfUserPostJobs.add(new ViewUserJobmodel().assemble(postJob));
-
-            }
-        } else  {
-            return listOfUserPostJobs;
-        }
-        return listOfUserPostJobs;*//*
+    public String removeJob(Long jobId) {
         return null;
     }
-@Override
-    public List<ViewApplyJobModel> showAppliedJob(ViewApplyJobModel viewApplyJobModel){
-*//*        UserRole userRole= userRoleRepository.findUserRoleByUser_email(viewApplyJobModel.getEmail());
-        List<ViewApplyJobModel> listViewApplyJobModel= new ArrayList<>();
-        List<ApplyJob> listOfApplyJob=  applyJobRepository.findAllApplyJobByUser_Email(viewApplyJobModel.getEmail());
-        if (listOfApplyJob!=null && userRole.getUser()!=null && userRole.getRole().getRoleName().equals("Job_Seeker") ){
-            for (ApplyJob applyJob : listOfApplyJob) {
-                listViewApplyJobModel.add(new ViewApplyJobModel().assemble(applyJob.getJob()));
 
-            }
-        }
-        return listViewApplyJobModel;*//*
-    return null;
+    @Override
+    public List<ViewPostedJobmodel> showUserJob(ViewPostedJobmodel viewPostedJobmodel) {
+        return null;
     }
 
 
+    }
 
-    public String check(){
-        //UserRole userRole=userRoleRepository.findUserRoleByUser_IdAndRole_Id(3L,2L);
-        UserRole userRole=userRoleRepository.findUserRoleByUser_email("farazhaider300@gmail.com");
-        if(userRole!=null)
-        {
-           *//* return userRole.getRole().getId()+" "+ userRole.getRole().getRoleName();*//*
-        }else {
-            return "No Data Found";
-        }
-return null;
-    }*/
-
-}

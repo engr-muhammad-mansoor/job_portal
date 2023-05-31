@@ -21,7 +21,7 @@ public class Job {
     @Column(name = "company_name")
     private String company;
     @Column(name = "date")
-    private Date date;
+    private java.time.LocalDateTime date;
     @Column(name = "salary")
     private long salary;
     @Column(name = "address")

@@ -1,27 +1,27 @@
 package com.example.JobPortal.model;
 
 import com.example.JobPortal.entity.Job;
-import com.example.JobPortal.entity.User;
-import com.example.JobPortal.entity.UserRole;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
 public class PostJobModel {
-
+    private String email;
     private String title;
     private String description;
-    private Date date;
+    private java.time.LocalDateTime date;
     private long salary;
     private String address;
-    private String email;
+
   private CompanyModel companyModel;
     public PostJobModel assemble(Job job){
         PostJobModel postJobModel =new PostJobModel();
         postJobModel.setTitle(job.getTitle());
         postJobModel.setDescription(job.getDescription());
         postJobModel.setAddress(job.getAddress());
+        postJobModel.setDate(job.getDate());
         postJobModel.setSalary(job.getSalary());
         return postJobModel;
     }
@@ -31,6 +31,7 @@ public class PostJobModel {
         job.setTitle(this.title);
         job.setDescription(this.description);
         job.setAddress(this.address);
+        job.setDate(LocalDateTime.parse(LocalDateTime.now().toString()));
         job.setSalary(this.salary);
         return job;
     }

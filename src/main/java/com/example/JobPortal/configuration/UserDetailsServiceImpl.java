@@ -1,11 +1,5 @@
 package com.example.JobPortal.configuration;
 
-import com.example.JobPortal.entity.User;
-import com.example.JobPortal.entity.UserRole;
-import com.example.JobPortal.repository.UserRepository;
-import com.example.JobPortal.repository.UserRoleRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-
 
 public class UserDetailsServiceImpl /*implements UserDetailsService*/ {
    /* @Autowired
