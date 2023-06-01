@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface RoleRepository extends JpaRepository<Role,Long> {
-    public Role findByRoleName(String checkRole);
+    public Role findByRoleNameIgnoreCase(String checkRole);
     public Role findRoleById(long id);
+    public Role findRoleByUser_EmailIgnoreCase(String email);
 }

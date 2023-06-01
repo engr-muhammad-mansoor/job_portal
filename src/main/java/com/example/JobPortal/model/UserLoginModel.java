@@ -1,16 +1,21 @@
 package com.example.JobPortal.model;
 
+import com.example.JobPortal.entity.Role;
+import com.example.JobPortal.entity.User;
 import lombok.Data;
 
 @Data
 public class UserLoginModel {
-    private Long userId;
     private String email;
-    private String password;
-  /*  private List<RoleModel> roles = new ArrayList<>();
-    public UserLoginModel(User user) {
-            this.userId = user.getId();
-        this.email = user.getEmail();
-        this.roles = user.getUserRole().stream().map((UserRole role) -> new RoleModel(role.getRole())).collect(Collectors.toList());;
-    }*/
+    private String RoleName;
+    private long RoleId;
+
+    public UserLoginModel assemble(User user){
+        UserLoginModel userLoginModel=new UserLoginModel();
+        userLoginModel.setEmail(user.getEmail());
+        userLoginModel.setRoleName(user.getRole().getRoleName());
+        userLoginModel.setRoleId(user.getRole().getId());
+        return userLoginModel;
+    }
+
 }

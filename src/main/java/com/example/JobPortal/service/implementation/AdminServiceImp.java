@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AdminService {
+public class AdminServiceImp {
     @Autowired
     public CompanyRepository companyRepository;
 
@@ -35,7 +35,7 @@ public class AdminService {
         String incomingCompanyName= adminModel.getCompanyModel().getCompanyName();
         Company isCompanyExist=companyRepository.findCompanyByNameIgnoreCase(incomingCompanyName);
         String incomingUserEmail= adminModel.getEmail();
-        Role checkRole=roleRepository.findByRoleName(adminModel.getRoleModel().getRoleName());
+        Role checkRole=roleRepository.findByRoleNameIgnoreCase(adminModel.getRoleModel().getRoleName());
         User isUserAlreadyExist=userRepository.findUserByEmail(incomingUserEmail);
         if(isCompanyExist!=null ){
             if (isUserAlreadyExist!=null){

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class CompanyService {
+public class CompanyServiceImp {
     @Autowired
     private CompanyRepository companyRepository;
 
