@@ -15,8 +15,8 @@ public class UserController
 {
     @Autowired
     public UserService userService;
-    @GetMapping(path = "view/appliedJob")
-    public ResponseEntity<List<ViewApplyJobModel>> showApplyJob(@Param(value = "userid")Long id ){
+    @PostMapping(path = "view/appliedJob/{userId}")
+    public ResponseEntity<List<ViewApplyJobModel>> showApplyJob(@PathVariable("userId")Long id ){
         return ResponseEntity
                 .ok()
                 .body(userService.showAppliedJob(id));

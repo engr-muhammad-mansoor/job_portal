@@ -65,11 +65,11 @@ public class JobServiceImp implements JobService {
         Role role=roleRepository.findRoleById(user.getRole().getId());
         PostJob isPostJobExist=postJobRepository.findPostJobByJob_Id(incomingJobId);
         ApplyJob checkApplyAlready= applyJobRepository.findApplyJobByUser_EmailAndJob_Id(incomingEmail,incomingJobId);
-        if (checkApplyAlready!=null && role!=null && role.getRoleName().equals("Job_Seeker")){
+        if (checkApplyAlready!=null && role!=null && role.getRoleName().equals("User")){
 
             return "Already Applied";
         }
-        else if ( isPostJobExist!=null && role!=null && role.getRoleName().equals("Job_Seeker"))
+        else if ( isPostJobExist!=null && role!=null && role.getRoleName().equals("User"))
         {
             ApplyJob applyJob=new ApplyJob();
             applyJob.setUser(user);

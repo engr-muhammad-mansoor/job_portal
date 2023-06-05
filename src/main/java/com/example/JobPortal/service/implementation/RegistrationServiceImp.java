@@ -20,7 +20,7 @@ public class RegistrationServiceImp {
     @Autowired
     private RoleRepository roleRepository;
     public String saveuser(UserRegistrationModel userRegistrationModel) {
-        String inputRole="Job_Seeker";
+        String inputRole="User";
         String incomingEmail = userRegistrationModel.getEmail();
         User userExist = userRepository.findUserByEmail(incomingEmail);
         if (userExist != null) {

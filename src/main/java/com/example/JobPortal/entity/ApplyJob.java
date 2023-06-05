@@ -26,4 +26,6 @@ public class ApplyJob {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
     private User user;
+    @OneToMany(mappedBy = "applyJob")
+    private List<Interview> interview;
 }
