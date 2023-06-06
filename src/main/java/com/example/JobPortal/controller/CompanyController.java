@@ -43,7 +43,7 @@ public class CompanyController {
                 .body(companyServiceImp.showUsersApplyJobs(id));
     }
     @PostMapping(path = "/selectapplication")
-    public ResponseEntity<String> applicationStatus(@RequestBody InterviewModel interviewModel)  {
+    public ResponseEntity<String> applicationStatus(@RequestBody InterviewModel interviewModel) throws MessagingException {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(companyServiceImp.ScheduleInterview(interviewModel));

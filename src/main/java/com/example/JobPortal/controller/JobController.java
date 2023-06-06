@@ -16,14 +16,21 @@ public class JobController {
     private JobService JobService;
 
 
-    @GetMapping(path = "jobs")
+    @GetMapping(path = "job")
     public ResponseEntity <List<JobModel>> showAllJobs() {
         return ResponseEntity
                 .ok()
                 .body(JobService.showAllJobs());
     }
+    @PostMapping(path = "job/{jobId}")
+    public ResponseEntity<JobModel>showJob(@PathVariable("jobId") long id){
+        return ResponseEntity
+                .ok()
+                .body(JobService.showJob(id));
 
-    @GetMapping(path = "findjob/{JobTitle}/{Address}")
+    }
+
+    @PostMapping(path = "findjob/{JobTitle}/{Address}")
     public ResponseEntity<List<JobModel>> findJobByTitle(@PathVariable("JobTitle") String searchJob,String address) {
         return ResponseEntity
                 .ok()

@@ -4,9 +4,7 @@ import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
 import com.example.JobPortal.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.ResourceAccessException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -35,6 +33,14 @@ public class JobServiceImp implements JobService {
             jobModels.add(new JobModel().assemble(job));
         }
         return jobModels;
+    }
+    @Override
+    public JobModel showJob(long id) {
+       Job job=jobRepository.findJobById(id);
+       if (job!=null) {
+           JobModel jobModel = new JobModel();
+           return jobModel.assemble(job);
+       }else throw new RuntimeException("No Job Found");
     }
 
     @Override

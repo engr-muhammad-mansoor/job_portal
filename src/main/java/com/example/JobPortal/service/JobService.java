@@ -7,7 +7,10 @@ import java.util.List;
 
 public interface JobService {
     List<JobModel> showAllJobs();
-    List<JobModel> showAllJobsByTitle(String searchJob,String address);
+
+    JobModel showJob(long id);
+
+    List<JobModel> showAllJobsByTitle(String searchJob, String address);
     List<JobModel> showAllJobsByAddress(String address);
     String applyForJob(ApplyJobModel applyJobModel);
 

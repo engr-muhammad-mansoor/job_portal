@@ -101,22 +101,22 @@ public class CompanyServiceImp {
             throw new Exception("No Application Found");
         }
     }
-    public String ScheduleInterview(InterviewModel interviewModel){
+    public String ScheduleInterview(InterviewModel interviewModel) throws MessagingException {
         ApplyJob applyJob=applyJobRepository.findApplyJobById(interviewModel.getApplyJobId());
         InterviewStatus isInterviewStatusExist =interviewstatusRepository.findInterviewStatusById(interviewModel.getInterviewStatusId());
         Interview isInterviewExist=interviewRepository.findInterviewByApplyJob_IdAndInterviewStatus_id(interviewModel.getApplyJobId(),interviewModel.getInterviewStatusId());
         if(isInterviewExist!=null){
-        return "Interview Already Schedule ";
+        return "Interview Already Schedule";
         }else{
             Interview interview=new Interview();
             interview.setApplyJob(applyJob);
             interview.setInterviewStatus(isInterviewStatusExist);
             interviewRepository.save(interview);
-          /*  EmailRequestModel request=new EmailRequestModel();
+            EmailRequestModel request=new EmailRequestModel();
             request.setTo(applyJob.getUser().getEmail());
-            request.setMessage(isInterviewExist.getInterviewStatus().getMessage());
-            request.setSubject(applyJob.getCompany().getName()+" "+ isInterviewExist.getInterviewStatus().getStatusName());
-            emailServiceImp.sendEmail(request);*/
+            request.setMessage(isInterviewStatusExist.getMessage());
+            request.setSubject(applyJob.getCompany().getName()+" for Application: "+ applyJob.getJob().getTitle());
+            emailServiceImp.sendEmail(request);
             return "Interview Schedule Successfully";
         }
     }

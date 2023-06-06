@@ -6,7 +6,7 @@ import lombok.Data;
 import java.util.Date;
 @Data
 public class JobModel {
-
+    private long jobId;
     private String title;
     private String description;
     private java.time.LocalDateTime date;
@@ -17,6 +17,7 @@ public class JobModel {
     public JobModel assemble(Job job)
     {
       JobModel jobModel=new JobModel();
+      jobModel.setJobId(job.getId());
       jobModel.setTitle(job.getTitle());
       jobModel.setDescription(job.getDescription());
       jobModel.setAddress(job.getAddress());
