@@ -9,9 +9,11 @@ import com.example.JobPortal.repository.RoleRepository;
 import com.example.JobPortal.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.nio.file.attribute.UserPrincipalNotFoundException;
+import java.util.Set;
 
 @Service
 public class RegistrationServiceImp {
@@ -50,9 +52,7 @@ public class RegistrationServiceImp {
 
             return userLoginModel ;
 
-        }else {
+        }else throw new UsernameNotFoundException("user not found");
 
-            throw new UserPrincipalNotFoundException("No User Found");
-        }
     }
 }

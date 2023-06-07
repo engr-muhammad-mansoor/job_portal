@@ -14,7 +14,7 @@ public class UserLoginModel {
         UserLoginModel userLoginModel=new UserLoginModel();
         userLoginModel.setEmail(user.getEmail());
         userLoginModel.setRoleName(user.getRole().getRoleName());
-        userLoginModel.setRoleId(user.getRole().getId());
+        userLoginModel.setRoleId(user.getRole().getId() );
         return userLoginModel;
     }
 
