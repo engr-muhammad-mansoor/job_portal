@@ -1,9 +1,9 @@
 package com.example.JobPortal.entity;
 import lombok.Data;
-import jakarta.persistence.*;
-import java.util.HashSet;
+
+import javax.persistence.*;
 import java.util.List;
-import java.util.Set;
+
 
 
 @Entity

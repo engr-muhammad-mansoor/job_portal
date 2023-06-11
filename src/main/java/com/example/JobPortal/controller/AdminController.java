@@ -1,6 +1,7 @@
 package com.example.JobPortal.controller;
 
 import com.example.JobPortal.model.AdminModel;
+import com.example.JobPortal.model.CompanyAdminModel;
 import com.example.JobPortal.model.CompanyModel;
 import com.example.JobPortal.service.implementation.AdminServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +24,9 @@ public class AdminController {
                 .body(adminServiceImp.addCompany(companyModel));
     }
     @PostMapping(path = "/add/administration")
-    public ResponseEntity<String> addCompanyAdmin(@RequestBody AdminModel adminModel){
+    public ResponseEntity<String> addCompanyAdmin(@RequestBody CompanyAdminModel companyAdminModel){
         return  ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(adminServiceImp.addCompanyAdmin(adminModel));
+                .body(adminServiceImp.addCompanyAdmin(companyAdminModel));
     }
 }

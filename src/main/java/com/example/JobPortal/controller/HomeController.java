@@ -2,21 +2,21 @@ package com.example.JobPortal.controller;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "home")
-public class JobController {
+@RequestMapping(path = "/home")
+public class HomeController {
   @Autowired
     private JobService JobService;
 
 
-    @GetMapping(path = "job")
+    @GetMapping(path = "/job")
     public ResponseEntity <List<JobModel>> showAllJobs() {
         return ResponseEntity
                 .ok()

@@ -15,4 +15,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     public User findByEmailIgnoreCaseAndPassword (String incomingEmail, String incomingPassword);
 
 
+
 }

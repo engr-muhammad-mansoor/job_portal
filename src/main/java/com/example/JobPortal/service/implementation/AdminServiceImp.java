@@ -4,6 +4,7 @@ import com.example.JobPortal.entity.Company;
 import com.example.JobPortal.entity.Role;
 import com.example.JobPortal.entity.User;
 import com.example.JobPortal.model.AdminModel;
+import com.example.JobPortal.model.CompanyAdminModel;
 import com.example.JobPortal.model.CompanyModel;
 import com.example.JobPortal.repository.CompanyRepository;
 import com.example.JobPortal.repository.RoleRepository;
@@ -31,18 +32,19 @@ public class AdminServiceImp {
 
         }
     }
-    public String addCompanyAdmin(AdminModel adminModel){
-        String incomingCompanyName= adminModel.getCompanyModel().getCompanyName();
+    public String addCompanyAdmin(CompanyAdminModel companyAdminModel){
+        String incomingCompanyName= companyAdminModel.getCompanyName();
         Company isCompanyExist=companyRepository.findCompanyByNameIgnoreCase(incomingCompanyName);
-        String incomingUserEmail= adminModel.getEmail();
-        Role checkRole=roleRepository.findByRoleNameIgnoreCase(adminModel.getRoleModel().getRoleName());
+        String incomingUserEmail= companyAdminModel.getEmail();
+        String role="Company";
+        Role checkRole=roleRepository.findByRoleNameIgnoreCase(role);
         User isUserAlreadyExist=userRepository.findUserByEmail(incomingUserEmail);
         if(isCompanyExist!=null ){
             if (isUserAlreadyExist!=null){
                 return "user already exist";
             }
             else{
-                User user= adminModel.dissemble();
+                User user= companyAdminModel.dissemble();
                 user.setCompany(isCompanyExist);
                 user.setRole(checkRole);
                 userRepository.save(user);

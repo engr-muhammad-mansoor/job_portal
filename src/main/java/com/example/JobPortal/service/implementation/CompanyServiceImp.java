@@ -4,10 +4,10 @@ import com.example.JobPortal.entity.*;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
 import com.example.JobPortal.repository.InterviewstatusRepository;
-import jakarta.mail.MessagingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.mail.MessagingException;
 import java.util.ArrayList;
 import java.util.List;
 

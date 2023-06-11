@@ -2,23 +2,24 @@ package com.example.JobPortal.model;
 
 import com.example.JobPortal.entity.User;
 import lombok.Data;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Data
 public class UserRegistrationModel {
-   /* @Autowired
-    private  BCryptPasswordEncoder passwordEncoder;*/
 
     private String firstName;
     private String lastName;
     private String email;
     private String password;
     private boolean status;
+    BCryptPasswordEncoder bCryptPasswordEncoder =new BCryptPasswordEncoder();
     public User dissemble() {
         User user = new User();
         user.setEmail(this.email);
         user.setFirstName(this.firstName);
         user.setLastName(this.lastName);
-        user.setPassword(this.password);
+        user.setPassword(bCryptPasswordEncoder.encode(password));
         return user;
     }
     public UserRegistrationModel assemble(User user) {

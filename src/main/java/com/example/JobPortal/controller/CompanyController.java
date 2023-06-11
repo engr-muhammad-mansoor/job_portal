@@ -2,12 +2,12 @@ package com.example.JobPortal.controller;
 
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.service.implementation.CompanyServiceImp;
-import jakarta.mail.MessagingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.mail.MessagingException;
 import java.util.List;
 
 @RestController

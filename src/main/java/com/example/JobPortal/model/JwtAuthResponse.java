@@ -1,4 +1,4 @@
-package com.example.JobPortal.Security;
+package com.example.JobPortal.model;
 
 import lombok.Data;
 

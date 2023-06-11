@@ -1,19 +1,19 @@
 package com.example.JobPortal.Security;
+
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Component;
-
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 @Component
 public class JwtTokenHelper {
-  /*  *//*private static final long serialVersionUID =-2550185165626007488L;*//*
+  /*  private static final long serialVersionUID =-2550185165626007488L;*/
     private static final long JWT_TOKEN_VALIDITY= 5 * 60 * 60;
-    private String SECRET_KEY = "secret";
+    private String SECRET_KEY = "Jwt TokenKey";
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
@@ -50,5 +50,5 @@ public class JwtTokenHelper {
     public Boolean validateToken(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
-    }*/
+    }
 }
