@@ -16,5 +16,11 @@ public Company dissemble(){
     company.setDescription(this.description);
     return company;
 }
+public CompanyModel assemble(Company company){
+    CompanyModel companyModel=new CompanyModel();
+    companyModel.setCompanyName(company.getName());
+    companyModel.setDescription(company.getDescription());
+    return companyModel;
+}
 
 }

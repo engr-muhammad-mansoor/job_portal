@@ -2,10 +2,8 @@ package com.example.JobPortal.service.implementation;
 import com.example.JobPortal.entity.*;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
-import com.example.JobPortal.service.JobService;
+import com.example.JobPortal.service.HomeService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -13,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class JobServiceImp implements JobService {
+public class HomeServiceImp implements HomeService {
     @Autowired
     private JobRepository jobRepository;
     @Autowired
@@ -46,24 +44,15 @@ public class JobServiceImp implements JobService {
     }
 
     @Override
-    public List<JobModel> showAllJobsByTitle(String searchJob,String address) {
+    public List<JobModel> showAllJobsByTitle(FindJobModel findJobModel) {
         List<JobModel> jobModel = new ArrayList<>();
-        List<Job> listJobs = jobRepository.findByTitleContainingIgnoreCaseAndAddressContainingIgnoreCase(searchJob,address);
+        List<Job> listJobs = jobRepository.findByTitleContainingIgnoreCaseAndAddressContainingIgnoreCase(findJobModel.getJobTitle(),findJobModel.getAddress());
         for (Job job : listJobs ) {
             jobModel.add(new JobModel().assemble(job));
         }
         return jobModel;
     }
 
-    @Override
-    public List<JobModel> showAllJobsByAddress(String address) {
-        List<JobModel> jobModel = new ArrayList<>();
-        List<Job> listJobs = jobRepository.findByAddressLike(address);
-        for (Job job : listJobs ) {
-            jobModel.add(new JobModel().assemble(job));
-        }
-        return jobModel;
-    }
     @Override
     public String applyForJob(ApplyJobModel applyJobModel) {
 

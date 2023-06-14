@@ -12,7 +12,13 @@ import com.example.JobPortal.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 @Service
+@Transactional
 public class AdminServiceImp {
     @Autowired
     public CompanyRepository companyRepository;
@@ -55,5 +61,26 @@ public class AdminServiceImp {
             return "Company not found";
         }
     }
+    public List<CompanyModel> showAllCompany(){
+        List<CompanyModel> listOfCompany=new ArrayList<>();
+        for (Company company : companyRepository.findAll()) {
+            listOfCompany.add(new CompanyModel().assemble(company));
+        }
+        return listOfCompany;
+    }
+public String removeCompany(long id) {
+    Optional<Company> optionalCompany = companyRepository.findById(id);
+    if (optionalCompany.isEmpty()) {
+        return "No company found";
+    } else {
+        Company company = optionalCompany.get();
+        // Delete all associated users
+        userRepository.deleteByCompany(company);
 
+        // Delete the company
+        companyRepository.delete(company);
+
+        return "Company and associated users deleted successfully.";
+    }
+}
 }

@@ -5,13 +5,12 @@ import com.example.JobPortal.model.*;
 
 import java.util.List;
 
-public interface JobService {
+public interface HomeService {
     List<JobModel> showAllJobs();
 
     JobModel showJob(long id);
 
-    List<JobModel> showAllJobsByTitle(String searchJob, String address);
-    List<JobModel> showAllJobsByAddress(String address);
+    List<JobModel> showAllJobsByTitle(FindJobModel findJobModel);
     String applyForJob(ApplyJobModel applyJobModel);
 
     String removeJob(Long jobId);
