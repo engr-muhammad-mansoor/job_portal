@@ -18,9 +18,12 @@ public class Company {
     private String name;
     @Column(name = "description")
     private String Description;
-    @OneToMany(mappedBy = "company")
+    @OneToMany(mappedBy = "company",cascade = CascadeType.ALL)
     private List<User> user;
-
+    @OneToMany(mappedBy = "company",cascade = CascadeType.ALL)
+    private List<PostJob> postJob;
+    @OneToMany(mappedBy = "company",cascade = CascadeType.ALL)
+    private List<Job> job;
 
 
 }

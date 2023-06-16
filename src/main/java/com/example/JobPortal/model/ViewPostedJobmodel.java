@@ -21,7 +21,7 @@ public class ViewPostedJobmodel {
         viewPostedJobmodel.setAddress(postJob.getJob().getAddress());
         viewPostedJobmodel.setSalary(postJob.getJob().getSalary());
         viewPostedJobmodel.setDate(postJob.getJob().getDate());
-        viewPostedJobmodel.setCompany(postJob.getJob().getCompany());
+        viewPostedJobmodel.setCompany(postJob.getCompany().getName());
         return viewPostedJobmodel;
     }
 

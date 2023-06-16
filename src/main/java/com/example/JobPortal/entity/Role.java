@@ -15,7 +15,7 @@ public class Role {
     private Long id;
     @Column(name = "role_name")
     private String roleName;
-    @OneToMany(mappedBy = "role")
+    @OneToMany(mappedBy = "role",cascade = CascadeType.ALL)
     private List<User> user;
 
 }

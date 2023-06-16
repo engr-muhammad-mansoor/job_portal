@@ -16,10 +16,10 @@ public class Job {
     private Long id;
     @Column(name = "title")
     private String title;
+    @Column(name = "company_name")
+    private String companyName;
     @Column(name = "description")
     private String description;
-    @Column(name = "company_name")
-    private String company;
     @Column(name = "date")
     private java.time.LocalDateTime date;
     @Column(name = "salary")
@@ -27,12 +27,11 @@ public class Job {
     @Column(name = "address")
     private String address;
 
-    //Creating relation between job and apply jobs
-   @OneToMany(mappedBy = "job")
-   private List<ApplyJob> applyJobList;
-
     //Creating relation between job and post job
-    @OneToMany(mappedBy = "job")
+    @OneToMany(mappedBy = "job",cascade = CascadeType.ALL)
     private List<PostJob> postJob;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "company_id")
+    private Company company;
 
 }

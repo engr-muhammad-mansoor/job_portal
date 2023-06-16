@@ -12,9 +12,9 @@ public class ViewApplyJobModel {
     private String company;
     public ViewApplyJobModel assemble(ApplyJob applyJob){
         ViewApplyJobModel viewApplyJobModel=new ViewApplyJobModel();
-        viewApplyJobModel.setTitle(applyJob.getJob().getTitle());
-        viewApplyJobModel.setDate(applyJob.getJob().getDate());
-        viewApplyJobModel.setCompany(applyJob.getJob().getCompany());
+        viewApplyJobModel.setTitle(applyJob.getPostJob().getJob().getTitle());
+        viewApplyJobModel.setDate(applyJob.getPostJob().getJob().getDate());
+        viewApplyJobModel.setCompany(applyJob.getPostJob().getCompany().getName());
         return viewApplyJobModel;
     }
 }

@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class FindJobModel {
-    private String jobTitle;
+    private String title;
     private String address;
 }

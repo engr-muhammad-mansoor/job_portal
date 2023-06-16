@@ -37,11 +37,11 @@ public class HomeController {
     }
 
 
-    @PostMapping(path = "applyjob")
-    public ResponseEntity<String> applyForJob(@RequestBody ApplyJobModel applyJobModel) {
+    @PostMapping(path = "job/{jobId}/apply")
+    public ResponseEntity<String> applyForJob(@PathVariable Long jobId,@RequestBody ApplyJobModel applyJobModel) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(HomeService.applyForJob(applyJobModel));
+                .body(HomeService.applyForJob(jobId,applyJobModel));
     }
     @DeleteMapping(path = "job/{jobId}")
     public String deleteJobId(@PathVariable("jobId") Long jobId){

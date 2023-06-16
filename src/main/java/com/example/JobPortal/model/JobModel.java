@@ -8,6 +8,7 @@ import java.util.Date;
 public class JobModel {
     private long jobId;
     private String title;
+    private String companyName;
     private String description;
     private java.time.LocalDateTime date;
     private long salary;
@@ -19,6 +20,7 @@ public class JobModel {
       JobModel jobModel=new JobModel();
       jobModel.setJobId(job.getId());
       jobModel.setTitle(job.getTitle());
+      jobModel.setCompanyName(job.getCompany().getName());
       jobModel.setDescription(job.getDescription());
       jobModel.setAddress(job.getAddress());
       jobModel.setDate(job.getDate());

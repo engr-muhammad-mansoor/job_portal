@@ -17,16 +17,13 @@ public class ApplyJob {
     private java.time.LocalDateTime date;
     //Creating relation between UserRole and apply jobs
     @ManyToOne
-    @JoinColumn(name = "company_id")
-    private Company company;
+    @JoinColumn(name = "postJob_id")
+    private PostJob postJob;
 
     //Creating relation between apply job and job
-    @ManyToOne
-    @JoinColumn(name = "job_id")
-    private Job job;
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
     private User user;
-    @OneToMany(mappedBy = "applyJob")
+    @OneToMany(mappedBy = "applyJob",cascade = CascadeType.ALL)
     private List<Interview> interview;
 }

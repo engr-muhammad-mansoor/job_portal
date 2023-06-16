@@ -74,10 +74,6 @@ public String removeCompany(long id) {
         return "No company found";
     } else {
         Company company = optionalCompany.get();
-        // Delete all associated users
-        userRepository.deleteByCompany(company);
-
-        // Delete the company
         companyRepository.delete(company);
 
         return "Company and associated users deleted successfully.";

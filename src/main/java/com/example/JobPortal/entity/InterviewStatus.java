@@ -16,6 +16,6 @@ public class InterviewStatus {
     private String StatusName;
     @Column(name = "message")
     private String Message;
-    @OneToMany(mappedBy = "interviewStatus")
+    @OneToMany(mappedBy = "interviewStatus", cascade = CascadeType.ALL)
     private List<Interview> interview;
 }

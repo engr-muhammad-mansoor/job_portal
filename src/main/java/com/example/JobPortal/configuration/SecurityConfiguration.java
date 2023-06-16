@@ -37,6 +37,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .antMatchers("/signup").permitAll()
                 .antMatchers("/home/**").permitAll()
                 .antMatchers("/admin/**").permitAll()
+                .antMatchers("/company/**").permitAll()
                 .anyRequest()
                 .authenticated()
                 .and()

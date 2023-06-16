@@ -7,7 +7,6 @@ import java.util.List;
 
 public interface UserService {
 
-   /* String isCompanyRegistered(RegisterCompanyModel registerCompanyModel);*/
 
     List<ViewApplyJobModel> showAppliedJob(Long id) throws ConfigDataResourceNotFoundException;
 }

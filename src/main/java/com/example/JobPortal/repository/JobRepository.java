@@ -8,9 +8,9 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 @Repository
 public interface JobRepository extends JpaRepository<Job,Long> {
-    public List<Job> findByTitleContainingIgnoreCaseAndAddressContainingIgnoreCase(String SearchJob,String Address);
-    public List<Job> findByTitleLike(String SearchJob);
-    public List<Job> findByAddressLike(String SearchJob);
+    public List<Job> findByTitleContainingIgnoreCaseOrCompany_NameContainingIgnoreCaseOrAddressContainingIgnoreCase(String title,String company,String Address);
+    public List<Job> findByAddressContainingIgnoreCase(String address);
+
     public Job findJobById(Long IncomingJobId);
 
 }

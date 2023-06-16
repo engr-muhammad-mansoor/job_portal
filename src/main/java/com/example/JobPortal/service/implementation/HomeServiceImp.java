@@ -45,8 +45,9 @@ public class HomeServiceImp implements HomeService {
 
     @Override
     public List<JobModel> showAllJobsByTitle(FindJobModel findJobModel) {
+        Company company=companyRepository.findCompanyByNameIgnoreCase(findJobModel.getTitle());
         List<JobModel> jobModel = new ArrayList<>();
-        List<Job> listJobs = jobRepository.findByTitleContainingIgnoreCaseAndAddressContainingIgnoreCase(findJobModel.getJobTitle(),findJobModel.getAddress());
+        List<Job> listJobs = jobRepository.findByTitleContainingIgnoreCaseOrCompany_NameContainingIgnoreCaseOrAddressContainingIgnoreCase(findJobModel.getTitle(),findJobModel.getTitle(),findJobModel.getAddress());
         for (Job job : listJobs ) {
             jobModel.add(new JobModel().assemble(job));
         }
@@ -54,24 +55,22 @@ public class HomeServiceImp implements HomeService {
     }
 
     @Override
-    public String applyForJob(ApplyJobModel applyJobModel) {
+    public String applyForJob(long id,ApplyJobModel applyJobModel) {
 
         String incomingEmail=applyJobModel.getEmail();
-        Long incomingJobId=applyJobModel.getJobId();
         User user=userRepository.findUserByEmail(incomingEmail);
         Role role=roleRepository.findRoleById(user.getRole().getId());
-        PostJob isPostJobExist=postJobRepository.findPostJobByJob_Id(incomingJobId);
-        ApplyJob checkApplyAlready= applyJobRepository.findApplyJobByUser_EmailAndJob_Id(incomingEmail,incomingJobId);
+        PostJob isPostJobExist=postJobRepository.findPostJobByJob_Id(id);
+        ApplyJob checkApplyAlready= applyJobRepository.findApplyJobByUser_EmailAndPostJob_Id(incomingEmail,isPostJobExist.getId());
         if (checkApplyAlready!=null && role!=null && role.getRoleName().equals("User")){
 
             return "Already Applied";
         }
-        else if ( isPostJobExist!=null && role!=null && role.getRoleName().equals("User"))
+        else if ( isPostJobExist!=null)
         {
             ApplyJob applyJob=new ApplyJob();
             applyJob.setUser(user);
-            applyJob.setCompany(isPostJobExist.getCompany());
-            applyJob.setJob(isPostJobExist.getJob());
+            applyJob.setPostJob(isPostJobExist);
             applyJob.setDate(LocalDateTime.parse(LocalDateTime.now().toString()));
             applyJobRepository.save(applyJob);
             return "Apply Successfully";

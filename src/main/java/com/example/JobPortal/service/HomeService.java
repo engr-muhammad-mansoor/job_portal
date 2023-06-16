@@ -11,7 +11,8 @@ public interface HomeService {
     JobModel showJob(long id);
 
     List<JobModel> showAllJobsByTitle(FindJobModel findJobModel);
-    String applyForJob(ApplyJobModel applyJobModel);
+
+    String applyForJob(long id, ApplyJobModel applyJobModel);
 
     String removeJob(Long jobId);
 

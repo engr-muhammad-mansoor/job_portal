@@ -6,6 +6,6 @@ import lombok.Data;
 public class ApplyJobModel {
     private String email;
     private java.time.LocalDateTime date;
-    private Long jobId;
+
 
 }

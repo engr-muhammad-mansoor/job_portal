@@ -18,6 +18,7 @@ public Company dissemble(){
 }
 public CompanyModel assemble(Company company){
     CompanyModel companyModel=new CompanyModel();
+    companyModel.setId(company.getId());
     companyModel.setCompanyName(company.getName());
     companyModel.setDescription(company.getDescription());
     return companyModel;

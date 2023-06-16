@@ -34,15 +34,14 @@ public class CompanyServiceImp {
     private EmailServiceImp emailServiceImp;
 
     public String addCompanyUser(CompanyUserModel companyUserModel){
-        String findUserDetail=companyUserModel.getEmail();
-        User checkDetail=userRepository.findUserByEmail(findUserDetail);
-        String findUser=companyUserModel.getAdminModel().getEmail();
+        User checkDetail=userRepository.findUserById(companyUserModel.getUserId());
+        String findUser=companyUserModel.getEmail();
         User isUserExist=userRepository.findUserByEmail(findUser);
         if(isUserExist!=null){
             return "User Already Exist";
         }else {
-            Role role=new Role();
-            role.setId(companyUserModel.getAdminModel().getRoleModel().getId());
+            Role role=roleRepository.findByRoleNameIgnoreCase(companyUserModel.getRole());
+            role.setId(role.getId());
             Company company=new Company();
             company.setId(checkDetail.getCompany().getId());
             User user = companyUserModel.dissemble();
@@ -55,18 +54,14 @@ public class CompanyServiceImp {
     public String postNewJob(PostJobModel postJobModel){
         String incomingEmail= postJobModel.getEmail();
         User checkUserDetail= userRepository.findUserByEmail(incomingEmail);
-        Role role=roleRepository.findRoleById(checkUserDetail.getRole().getId());
         Company getCompanyName=companyRepository.findCompanyById(checkUserDetail.getCompany().getId());
-       if (checkUserDetail.getRole()!=null && role.getRoleName().equals("Job_Poster"))
+       if (checkUserDetail!=null)
         {
-            Company company=new Company();
-            company.setId(checkUserDetail.getCompany().getId());
-            company.setName(checkUserDetail.getCompany().getName());
             Job job = postJobModel.dissemble();
-            job.setCompany(company.getName());
+            job.setCompany(getCompanyName);
             jobRepository.save(job);
             PostJob postJob=new PostJob();
-            postJob.setCompany(company);
+            postJob.setCompany(getCompanyName);
             postJob.setJob(job);
             postJobRepository.save(postJob);
             return "Job Post successfully";
@@ -90,7 +85,7 @@ public class CompanyServiceImp {
         }
     }
     public List<ListOfUsersApplyJobs> showUsersApplyJobs(long id) throws Exception {
-        List<ApplyJob> listOfApplyJobs = applyJobRepository.findApplyJobByJob_Id(id);
+        List<ApplyJob> listOfApplyJobs = applyJobRepository.findApplyJobByPostJob_job_Id(id);
         List<ListOfUsersApplyJobs> listOfUsersApplyJobs= new ArrayList<>();
         if (listOfApplyJobs!=null ) {
             for (ApplyJob applyJob : listOfApplyJobs) {
@@ -115,7 +110,7 @@ public class CompanyServiceImp {
             EmailRequestModel request=new EmailRequestModel();
             request.setTo(applyJob.getUser().getEmail());
             request.setMessage(isInterviewStatusExist.getMessage());
-            request.setSubject(applyJob.getCompany().getName()+" for Application: "+ applyJob.getJob().getTitle());
+            request.setSubject(applyJob.getPostJob().getCompany()+" for Application: "+ applyJob.getPostJob().getJob().getTitle());
             emailServiceImp.sendEmail(request);
             return "Interview Schedule Successfully";
         }
