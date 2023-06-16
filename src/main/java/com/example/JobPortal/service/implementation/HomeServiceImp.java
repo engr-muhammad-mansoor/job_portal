@@ -80,10 +80,6 @@ public class HomeServiceImp implements HomeService {
         }
     }
 
-    @Override
-    public String removeJob(Long jobId) {
-        return null;
-    }
 
     @Override
     public List<ViewPostedJobmodel> showUserJob(ViewPostedJobmodel viewPostedJobmodel) {

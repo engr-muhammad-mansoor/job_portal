@@ -12,7 +12,6 @@ public class ViewPostedJobmodel {
     private java.time.LocalDateTime date;
     private long salary;
     private String address;
-    private String email;
     private String company;
     public ViewPostedJobmodel assemble(PostJob postJob){
         ViewPostedJobmodel viewPostedJobmodel =new ViewPostedJobmodel();

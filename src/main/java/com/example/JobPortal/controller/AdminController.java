@@ -41,4 +41,5 @@ public class AdminController {
                 .status(HttpStatus.CREATED)
                 .body(adminServiceImp.addCompanyAdmin(companyAdminModel));
     }
+
 }

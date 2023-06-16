@@ -43,11 +43,4 @@ public class HomeController {
                 .status(HttpStatus.CREATED)
                 .body(HomeService.applyForJob(jobId,applyJobModel));
     }
-    @DeleteMapping(path = "job/{jobId}")
-    public String deleteJobId(@PathVariable("jobId") Long jobId){
-        return HomeService.removeJob(jobId);
-    }
-
-
-
 }

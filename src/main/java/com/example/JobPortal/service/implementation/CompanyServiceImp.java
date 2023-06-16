@@ -58,6 +58,7 @@ public class CompanyServiceImp {
         {
             Job job = postJobModel.dissemble();
             job.setCompany(getCompanyName);
+            job.setCompanyName(getCompanyName.getName());
             jobRepository.save(job);
             PostJob postJob=new PostJob();
             postJob.setCompany(getCompanyName);
@@ -92,7 +93,7 @@ public class CompanyServiceImp {
             }
             return listOfUsersApplyJobs;
         }else{
-            throw new Exception("No Application Found");
+            throw new Exception("Something went wrong");
         }
     }
     public String ScheduleInterview(InterviewModel interviewModel) throws MessagingException {
