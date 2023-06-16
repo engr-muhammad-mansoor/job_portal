@@ -24,7 +24,7 @@ public class CompanyController {
                 .body(companyServiceImp.addCompanyUser(companyUserModel));
     }
     @PostMapping(path = "/postjob")
-    public ResponseEntity<String> postJob(@RequestBody PostJobModel postJobModel) {
+    public ResponseEntity<String> postJob(@RequestBody PostJobModel postJobModel) throws Exception {
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)

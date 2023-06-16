@@ -8,14 +8,13 @@ import java.util.Date;
 
 @Data
 public class PostJobModel {
-    private String email;
+    private  long userId;
     private String title;
     private String description;
     private java.time.LocalDateTime date;
     private long salary;
     private String address;
 
-  private CompanyModel companyModel;
     public PostJobModel assemble(Job job){
         PostJobModel postJobModel =new PostJobModel();
         postJobModel.setTitle(job.getTitle());

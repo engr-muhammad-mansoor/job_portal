@@ -51,11 +51,10 @@ public class CompanyServiceImp {
             return "User add";
         }
     }
-    public String postNewJob(PostJobModel postJobModel){
-        String incomingEmail= postJobModel.getEmail();
-        User checkUserDetail= userRepository.findUserByEmail(incomingEmail);
+    public String postNewJob(PostJobModel postJobModel)throws Exception{
+        User checkUserDetail= userRepository.findUserById(postJobModel.getUserId());
         Company getCompanyName=companyRepository.findCompanyById(checkUserDetail.getCompany().getId());
-       if (checkUserDetail!=null)
+       if (checkUserDetail!=null && getCompanyName!=null)
         {
             Job job = postJobModel.dissemble();
             job.setCompany(getCompanyName);
