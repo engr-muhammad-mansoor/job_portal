@@ -21,10 +21,11 @@ public class HomeController {
   @Autowired
   private ObjectMapper objectMapper;
     @GetMapping(path = "/job")
-    public ResponseEntity <List<JobModel>> showAllJobs() {
+    public ResponseEntity <List<JobModel>> showAllJobs(@RequestParam(value = "pageNumber",defaultValue = "0",required = false) Integer pageNumber,
+                                                       @RequestParam(value = "pageSize",defaultValue ="8",required = false)Integer pageSize) throws RuntimeException {
         return ResponseEntity
                 .ok()
-                .body(HomeService.showAllJobs());
+                .body(HomeService.showAllJobs(pageNumber,pageSize));
     }
     @PostMapping(path = "job/{jobId}")
     public ResponseEntity<JobModel>showJob(@PathVariable("jobId") long id){
@@ -35,7 +36,7 @@ public class HomeController {
     }
 
     @PostMapping(path = "findjob")
-    public ResponseEntity<List<JobModel>> findJobByTitle(@RequestBody FindJobModel findJobModel ) {
+    public ResponseEntity<List<JobModel>> findJobByTitle(@RequestBody FindJobModel findJobModel)throws RuntimeException {
         return ResponseEntity
                 .ok()
                 .body(HomeService.showAllJobsByTitle(findJobModel));

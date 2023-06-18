@@ -5,6 +5,9 @@ import com.example.JobPortal.repository.*;
 import com.example.JobPortal.service.HomeService;
 import com.example.JobPortal.util.ResumeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -32,9 +35,12 @@ public class HomeServiceImp implements HomeService {
     private ResumeRepository resumeRepository;
 
     @Override
-    public List<JobModel> showAllJobs() {
+    public List<JobModel> showAllJobs(Integer pageNumber,Integer pageSize)throws RuntimeException {
+        Pageable pageable= PageRequest.of(pageNumber, pageSize);
+        Page<Job> pagePost=jobRepository.findAll(pageable);
+        List<Job> allJobs=pagePost.getContent();
         List<JobModel> jobModels = new ArrayList<>();
-        for (Job job : jobRepository.findAll()) {
+        for (Job job : allJobs) {
             jobModels.add(new JobModel().assemble(job));
         }
         return jobModels;
