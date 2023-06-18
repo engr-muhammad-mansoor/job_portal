@@ -35,15 +35,22 @@ public class HomeServiceImp implements HomeService {
     private ResumeRepository resumeRepository;
 
     @Override
-    public List<JobModel> showAllJobs(Integer pageNumber,Integer pageSize)throws RuntimeException {
+    public JobResponseModel showAllJobs(Integer pageNumber,Integer pageSize)throws RuntimeException {
         Pageable pageable= PageRequest.of(pageNumber, pageSize);
         Page<Job> pagePost=jobRepository.findAll(pageable);
         List<Job> allJobs=pagePost.getContent();
-        List<JobModel> jobModels = new ArrayList<>();
+        List<JobModel> jobModel = new ArrayList<>();
         for (Job job : allJobs) {
-            jobModels.add(new JobModel().assemble(job));
+            jobModel.add(new JobModel().assemble(job));
         }
-        return jobModels;
+        JobResponseModel jobResponseModel=new JobResponseModel();
+        jobResponseModel.setContent(jobModel);
+        jobResponseModel.setPageNumber(pagePost.getNumber());
+        jobResponseModel.setPageSize(pagePost.getSize());
+        jobResponseModel.setTotalElements(pagePost.getTotalElements());
+        jobResponseModel.setTotalPage(pagePost.getTotalPages());
+        jobResponseModel.setLastPage(pagePost.isLast());
+        return jobResponseModel;
     }
     @Override
     public JobModel showJob(long id) {

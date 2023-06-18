@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.List;
 
 public interface HomeService {
-    List<JobModel> showAllJobs(Integer pageNumber,Integer pageSize);
+    JobResponseModel showAllJobs(Integer pageNumber,Integer pageSize);
 
     JobModel showJob(long id);
 

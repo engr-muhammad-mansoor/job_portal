@@ -21,7 +21,7 @@ public class HomeController {
   @Autowired
   private ObjectMapper objectMapper;
     @GetMapping(path = "/job")
-    public ResponseEntity <List<JobModel>> showAllJobs(@RequestParam(value = "pageNumber",defaultValue = "0",required = false) Integer pageNumber,
+    public ResponseEntity <JobResponseModel> showAllJobs(@RequestParam(value = "pageNumber",defaultValue = "0",required = false) Integer pageNumber,
                                                        @RequestParam(value = "pageSize",defaultValue ="8",required = false)Integer pageSize) throws RuntimeException {
         return ResponseEntity
                 .ok()

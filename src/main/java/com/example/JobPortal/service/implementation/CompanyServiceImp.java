@@ -71,8 +71,8 @@ public class CompanyServiceImp {
             return "User Permission not allowed";
         }
     }
-    public List<ViewPostedJobmodel> showPostedJob(long id) throws Exception {
-        User user=userRepository.findUserById(id);
+    public List<ViewPostedJobmodel> showPostedJob(ParseObjectModel parseObjectModel) throws Exception {
+        User user=userRepository.findUserById(parseObjectModel.getId());
         List<PostJob> listOfPostJob = postJobRepository.findPostJobByCompany_Id(user.getCompany().getId());
         List<ViewPostedJobmodel> listOfPostedJobs= new ArrayList<>();
         if (listOfPostJob!=null ) {

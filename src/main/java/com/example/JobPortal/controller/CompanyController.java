@@ -30,11 +30,11 @@ public class CompanyController {
                 .status(HttpStatus.CREATED)
                 .body(companyServiceImp.postNewJob(postJobModel));
     }
-    @PostMapping(path = "view/postjob/{userId}")
-    public ResponseEntity<List<ViewPostedJobmodel>> viewUserPostJob(@PathVariable ("userId") long id) throws Exception {
+    @PostMapping(path = "view/postjob")
+    public ResponseEntity<List<ViewPostedJobmodel>> viewUserPostJob(@RequestBody ParseObjectModel parseObjectModel) throws Exception {
         return ResponseEntity
                 .ok()
-                .body(companyServiceImp.showPostedJob(id));
+                .body(companyServiceImp.showPostedJob(parseObjectModel));
     }
     @PostMapping(path = "/applicationslist/{jobId}")
     public ResponseEntity<List<ListOfUsersApplyJobs>> ListOfUsersApplyJob(@PathVariable ("jobId") long id) throws Exception {
