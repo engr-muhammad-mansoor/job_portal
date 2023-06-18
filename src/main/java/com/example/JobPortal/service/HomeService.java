@@ -16,9 +16,6 @@ public interface HomeService {
 
     String applyForJob(long id, MultipartFile file,ApplyJobModel applyJobModel) throws IOException;
 
-
-    byte[] viewResume(long id);
-
     List<ViewPostedJobmodel> showUserJob(ViewPostedJobmodel viewPostedJobmodel);
 
 }

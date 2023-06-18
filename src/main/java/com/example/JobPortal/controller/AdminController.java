@@ -3,7 +3,6 @@ package com.example.JobPortal.controller;
 import com.example.JobPortal.model.AdminModel;
 import com.example.JobPortal.model.CompanyAdminModel;
 import com.example.JobPortal.model.CompanyModel;
-import com.example.JobPortal.model.JobModel;
 import com.example.JobPortal.service.implementation.AdminServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -27,6 +26,18 @@ public class AdminController {
     public ResponseEntity<List<CompanyModel>> viewCompany(){
         return ResponseEntity.ok().body(adminServiceImp.showAllCompany());
     }
+    @PostMapping(path = "/add/administration")
+    public ResponseEntity<String> addCompanyAdmin(@RequestBody CompanyAdminModel companyAdminModel){
+        return  ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(adminServiceImp.addCompanyAdmin(companyAdminModel));
+    }
+    @GetMapping(path = "/view/administration")
+    public ResponseEntity<List<AdminModel>> viewUser(){
+        return  ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(adminServiceImp.viewCompanyUser());
+    }
     @DeleteMapping(path = "/remove/{companyId}")
     public ResponseEntity<String>showJob(@PathVariable("companyId") long id){
         return ResponseEntity
@@ -34,12 +45,18 @@ public class AdminController {
                 .body(adminServiceImp.removeCompany(id));
 
     }
+    @PutMapping(path = "/update/{companyId}")
+    public ResponseEntity<String>updateCompany(@RequestBody CompanyModel companyModel,@PathVariable("companyId") Long id){
+        return ResponseEntity
+                .ok()
+                .body(adminServiceImp.updateCompanyDetails( companyModel,id));
 
-    @PostMapping(path = "/add/administration")
-    public ResponseEntity<String> addCompanyAdmin(@RequestBody CompanyAdminModel companyAdminModel){
-        return  ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(adminServiceImp.addCompanyAdmin(companyAdminModel));
     }
+/*    @PutMapping(path = "/update/{UserId}")
+    public ResponseEntity<String>updateUser(@RequestBody CompanyAdminModel companyAdminModel,@PathVariable("companyId") Long id){
+        return ResponseEntity
+                .ok()
+                .body(adminServiceImp.updateUserDetails( companyModel,id));
 
+    }*/
 }

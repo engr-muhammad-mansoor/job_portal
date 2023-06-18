@@ -2,6 +2,7 @@ package com.example.JobPortal.model;
 
 import com.example.JobPortal.entity.User;
 import lombok.Data;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Data
 public class AdminModel {
@@ -10,9 +11,7 @@ public class AdminModel {
     private String lastName;
     private String email;
     private String password;
-    private RoleModel roleModel;
-    private CompanyModel companyModel;
-
+    private String companyName;
      public User dissemble(){
          User user=new User();
          user.setFirstName(this.firstName);
@@ -21,4 +20,12 @@ public class AdminModel {
          user.setPassword(this.password);
          return user;
      }
+    public AdminModel assemble(User user){
+        AdminModel adminModel=new AdminModel();
+        adminModel.setFirstName(user.getFirstName());
+        adminModel.setLastName(user.getLastName());
+        adminModel.setEmail(user.getEmail());
+        adminModel.setCompanyName(user.getCompany().getName());
+        return adminModel;
+    }
 }

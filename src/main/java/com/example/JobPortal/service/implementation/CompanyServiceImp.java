@@ -4,12 +4,14 @@ import com.example.JobPortal.entity.*;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
 import com.example.JobPortal.repository.InterviewstatusRepository;
+import com.example.JobPortal.util.ResumeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.mail.MessagingException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CompanyServiceImp {
@@ -32,6 +34,8 @@ public class CompanyServiceImp {
     private InterviewstatusRepository interviewstatusRepository;
     @Autowired
     private EmailServiceImp emailServiceImp;
+    @Autowired
+    private ResumeRepository resumeRepository;
 
     public String addCompanyUser(CompanyUserModel companyUserModel){
         User checkDetail=userRepository.findUserById(companyUserModel.getUserId());
@@ -58,7 +62,6 @@ public class CompanyServiceImp {
         {
             Job job = postJobModel.dissemble();
             job.setCompany(getCompanyName);
-            job.setCompanyName(getCompanyName.getName());
             jobRepository.save(job);
             PostJob postJob=new PostJob();
             postJob.setCompany(getCompanyName);
@@ -84,8 +87,8 @@ public class CompanyServiceImp {
             throw new Exception("No Job Found");
         }
     }
-    public List<ListOfUsersApplyJobs> showUsersApplyJobs(long id) throws Exception {
-        List<ApplyJob> listOfApplyJobs = applyJobRepository.findApplyJobByPostJob_job_Id(id);
+    public List<ListOfUsersApplyJobs> showUsersApplyJobs(ParseObjectModel parseObjectModel) throws Exception {
+        List<ApplyJob> listOfApplyJobs = applyJobRepository.findApplyJobByPostJob_job_Id(parseObjectModel.getId());
         List<ListOfUsersApplyJobs> listOfUsersApplyJobs= new ArrayList<>();
         if (listOfApplyJobs!=null ) {
             for (ApplyJob applyJob : listOfApplyJobs) {
@@ -95,6 +98,12 @@ public class CompanyServiceImp {
         }else{
             throw new Exception("Something went wrong");
         }
+    }
+
+    public byte[] viewResume(long id) {
+        Optional<Resume> resume=resumeRepository.findById(id);
+        byte[] myResume= ResumeUtil.decompressImage(resume.get().getResumeData());
+        return myResume;
     }
     public String ScheduleInterview(InterviewModel interviewModel) throws MessagingException {
         ApplyJob applyJob=applyJobRepository.findApplyJobById(interviewModel.getApplyJobId());

@@ -4,6 +4,7 @@ import com.example.JobPortal.model.*;
 import com.example.JobPortal.service.implementation.CompanyServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,13 +37,23 @@ public class CompanyController {
                 .ok()
                 .body(companyServiceImp.showPostedJob(parseObjectModel));
     }
-    @PostMapping(path = "/applicationslist/{jobId}")
-    public ResponseEntity<List<ListOfUsersApplyJobs>> ListOfUsersApplyJob(@PathVariable ("jobId") long id) throws Exception {
+
+    @PostMapping(path = "view/postjob/application")
+    public ResponseEntity<List<ListOfUsersApplyJobs>> ListOfUsersApplyJob(@RequestBody ParseObjectModel parseObjectModel) throws Exception {
         return ResponseEntity
                 .ok()
-                .body(companyServiceImp.showUsersApplyJobs(id));
+                .body(companyServiceImp.showUsersApplyJobs(parseObjectModel));
     }
-    @PostMapping(path = "/selectapplication")
+    @GetMapping("/{id}")
+    public ResponseEntity<?> viewResume(@PathVariable Long id) {
+        String contentType = MediaType.APPLICATION_PDF_VALUE;
+        byte[]resumeData=companyServiceImp.viewResume(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .contentType(MediaType.valueOf(contentType))
+                .body(resumeData);
+    }
+    @PostMapping(path = "view/postjob/select")
     public ResponseEntity<String> applicationStatus(@RequestBody InterviewModel interviewModel) throws MessagingException {
         return ResponseEntity
                 .status(HttpStatus.CREATED)

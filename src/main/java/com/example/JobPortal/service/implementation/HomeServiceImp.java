@@ -15,7 +15,6 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class HomeServiceImp implements HomeService {
@@ -99,12 +98,6 @@ public class HomeServiceImp implements HomeService {
             return "Apply Successfully";
         }
 
-    }
-    @Override
-    public byte[] viewResume(long id) {
-        Optional<Resume> resume=resumeRepository.findById(id);
-        byte[] myresume=ResumeUtil.decompressImage(resume.get().getResumeData());
-        return myresume;
     }
     @Override
     public List<ViewPostedJobmodel> showUserJob(ViewPostedJobmodel viewPostedJobmodel) {

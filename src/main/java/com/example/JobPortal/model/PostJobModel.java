@@ -14,8 +14,6 @@ public class PostJobModel {
     private java.time.LocalDateTime date;
     private long salary;
     private String address;
-    private String companyName;
-
     public PostJobModel assemble(Job job){
         PostJobModel postJobModel =new PostJobModel();
         postJobModel.setTitle(job.getTitle());
@@ -23,7 +21,6 @@ public class PostJobModel {
         postJobModel.setAddress(job.getAddress());
         postJobModel.setDate(job.getDate());
         postJobModel.setSalary(job.getSalary());
-        postJobModel.setCompanyName(job.getCompanyName());
         return postJobModel;
     }
 

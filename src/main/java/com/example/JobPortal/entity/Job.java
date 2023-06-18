@@ -16,8 +16,6 @@ public class Job {
     private Long id;
     @Column(name = "title")
     private String title;
-    @Column(name = "company_name")
-    private String companyName;
     @Column(name = "description",length = 2000)
     private String description;
     @Column(name = "date")

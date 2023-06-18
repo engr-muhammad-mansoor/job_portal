@@ -22,7 +22,7 @@ public class HomeController {
   private ObjectMapper objectMapper;
     @GetMapping(path = "/job")
     public ResponseEntity <JobResponseModel> showAllJobs(@RequestParam(value = "pageNumber",defaultValue = "0",required = false) Integer pageNumber,
-                                                       @RequestParam(value = "pageSize",defaultValue ="8",required = false)Integer pageSize) throws RuntimeException {
+                                                         @RequestParam(value = "pageSize",defaultValue ="8",required = false)Integer pageSize) throws RuntimeException {
         return ResponseEntity
                 .ok()
                 .body(HomeService.showAllJobs(pageNumber,pageSize));
@@ -43,7 +43,7 @@ public class HomeController {
     }
 
 
-    @PostMapping(path = "job/{jobId}/apply")
+    @PostMapping(path = "job/apply/{jobId}")
     public ResponseEntity<String> applyForJob(@PathVariable Long jobId,
                                          @RequestParam("file") MultipartFile file,
                                          @RequestParam("userData") String UserData) throws IOException {
@@ -51,14 +51,5 @@ public class HomeController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(HomeService.applyForJob(jobId,file, applyJobModel));
-    }
-    @GetMapping("/{id}")
-    public ResponseEntity<?> viewResume(@PathVariable Long id) {
-        String contentType = MediaType.APPLICATION_PDF_VALUE;
-        byte[]resumedata=HomeService.viewResume(id);
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .contentType(MediaType.valueOf(contentType))
-                .body(resumedata);
     }
 }

@@ -12,5 +12,6 @@ public interface JobRepository extends JpaRepository<Job,Long> {
     public List<Job> findByAddressContainingIgnoreCase(String address);
 
     public Job findJobById(Long IncomingJobId);
+    public  List<Job> findJobByCompany_Id(long id);
 
 }

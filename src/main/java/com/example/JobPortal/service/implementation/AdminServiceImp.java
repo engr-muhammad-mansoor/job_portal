@@ -1,12 +1,14 @@
 package com.example.JobPortal.service.implementation;
 
 import com.example.JobPortal.entity.Company;
+import com.example.JobPortal.entity.Job;
 import com.example.JobPortal.entity.Role;
 import com.example.JobPortal.entity.User;
 import com.example.JobPortal.model.AdminModel;
 import com.example.JobPortal.model.CompanyAdminModel;
 import com.example.JobPortal.model.CompanyModel;
 import com.example.JobPortal.repository.CompanyRepository;
+import com.example.JobPortal.repository.JobRepository;
 import com.example.JobPortal.repository.RoleRepository;
 import com.example.JobPortal.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +18,8 @@ import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
 
 @Service
 @Transactional
@@ -68,6 +72,20 @@ public class AdminServiceImp {
         }
         return listOfCompany;
     }
+    public List<AdminModel> viewCompanyUser(){
+        List<User> allUsers = userRepository.findAll();
+        List<AdminModel> filteredUsers = new ArrayList<>();
+        for (User user : allUsers) {
+            if (user.getCompany() != null) {
+                filteredUsers.add(new AdminModel().assemble(user));
+            }
+        }
+      /*  List<AdminModel>listOfCompanyUser=new ArrayList<>();
+        for (User user : filteredUsers) {
+            listOfCompanyUser.add(new AdminModel().assemble(user));
+        }*/
+        return filteredUsers;
+    }
 public String removeCompany(long id) {
     Optional<Company> optionalCompany = companyRepository.findById(id);
     if (optionalCompany.isEmpty()) {
@@ -79,4 +97,18 @@ public String removeCompany(long id) {
         return "Company and associated users deleted successfully.";
     }
 }
+public String updateCompanyDetails(CompanyModel companyModel,long id){
+        Company company=companyRepository.findCompanyById(id);
+        company.setName(companyModel.getCompanyName());
+        company.setDescription(companyModel.getDescription());
+        companyRepository.save(company);
+        return "Update Successfully";
+}
+    public String updateUserDetails(CompanyModel companyModel,long id){
+        Company company=companyRepository.findCompanyById(id);
+        company.setName(companyModel.getCompanyName());
+        company.setDescription(companyModel.getDescription());
+        companyRepository.save(company);
+        return "Update Successfully";
+    }
 }
