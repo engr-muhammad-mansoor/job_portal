@@ -80,7 +80,7 @@ public class HomeServiceImp implements HomeService {
         Role role=roleRepository.findRoleById(user.getRole().getId());
         PostJob isPostJobExist=postJobRepository.findPostJobByJob_Id(id);
         ApplyJob checkApplyAlready= applyJobRepository.findApplyJobByUser_EmailAndPostJob_Id(incomingEmail,isPostJobExist.getId());
-        if (checkApplyAlready!=null && role!=null && role.getRoleName().equals("User")){
+        if (checkApplyAlready!=null){
 
             return "Already Applied";
         }
