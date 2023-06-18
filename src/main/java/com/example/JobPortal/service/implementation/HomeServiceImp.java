@@ -3,12 +3,16 @@ import com.example.JobPortal.entity.*;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
 import com.example.JobPortal.service.HomeService;
+import com.example.JobPortal.util.ResumeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class HomeServiceImp implements HomeService {
@@ -24,7 +28,8 @@ public class HomeServiceImp implements HomeService {
     private CompanyRepository companyRepository;
     @Autowired
     private PostJobRepository postJobRepository;
-
+    @Autowired
+    private ResumeRepository resumeRepository;
 
     @Override
     public List<JobModel> showAllJobs() {
@@ -55,7 +60,7 @@ public class HomeServiceImp implements HomeService {
     }
 
     @Override
-    public String applyForJob(long id,ApplyJobModel applyJobModel) {
+    public String applyForJob(long id,MultipartFile file,ApplyJobModel applyJobModel) throws IOException {
 
         String incomingEmail=applyJobModel.getEmail();
         User user=userRepository.findUserByEmail(incomingEmail);
@@ -66,21 +71,28 @@ public class HomeServiceImp implements HomeService {
 
             return "Already Applied";
         }
-        else if ( isPostJobExist!=null)
-        {
+        else {
+            Resume resume=resumeRepository
+                    .save(Resume.builder()
+                            .name(file.getOriginalFilename())
+                            .type(file.getContentType())
+                            .resumeData(ResumeUtil.compressImage(file.getBytes())).build());
             ApplyJob applyJob=new ApplyJob();
             applyJob.setUser(user);
             applyJob.setPostJob(isPostJobExist);
+            applyJob.setResume(resume);
             applyJob.setDate(LocalDateTime.parse(LocalDateTime.now().toString()));
             applyJobRepository.save(applyJob);
             return "Apply Successfully";
-        }else
-        {
-            return "Something went Wrong";
         }
+
     }
-
-
+    @Override
+    public byte[] viewResume(long id) {
+        Optional<Resume> resume=resumeRepository.findById(id);
+        byte[] myresume=ResumeUtil.decompressImage(resume.get().getResumeData());
+        return myresume;
+    }
     @Override
     public List<ViewPostedJobmodel> showUserJob(ViewPostedJobmodel viewPostedJobmodel) {
         return null;

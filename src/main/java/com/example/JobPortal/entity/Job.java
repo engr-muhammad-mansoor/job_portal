@@ -18,7 +18,7 @@ public class Job {
     private String title;
     @Column(name = "company_name")
     private String companyName;
-    @Column(name = "description")
+    @Column(name = "description",length = 2000)
     private String description;
     @Column(name = "date")
     private java.time.LocalDateTime date;

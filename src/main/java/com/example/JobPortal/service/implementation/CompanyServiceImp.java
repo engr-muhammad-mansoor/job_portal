@@ -54,7 +54,7 @@ public class CompanyServiceImp {
     public String postNewJob(PostJobModel postJobModel)throws Exception{
         User checkUserDetail= userRepository.findUserById(postJobModel.getUserId());
         Company getCompanyName=companyRepository.findCompanyById(checkUserDetail.getCompany().getId());
-       if (checkUserDetail!=null && getCompanyName!=null)
+       if (getCompanyName != null)
         {
             Job job = postJobModel.dissemble();
             job.setCompany(getCompanyName);

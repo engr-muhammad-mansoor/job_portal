@@ -15,15 +15,15 @@ public class ApplyJob {
     private Long id;
     @Column(name = "date")
     private java.time.LocalDateTime date;
-    //Creating relation between UserRole and apply jobs
     @ManyToOne
     @JoinColumn(name = "postJob_id")
     private PostJob postJob;
-
-    //Creating relation between apply job and job
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id")
     private User user;
     @OneToMany(mappedBy = "applyJob",cascade = CascadeType.ALL)
     private List<Interview> interview;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "resume_id")
+    private Resume resume;
 }

@@ -33,11 +33,11 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
     public static final String[] PUBLIC_URLS= {
             "/v3/api-docs",
             "/v2/api-docs",
-           /* "/login",
+            "/login",
             "/signup",
             "/home/**",
             "/admin/**",
-            "/company/**",*/
+            "/company/**",
             "/swagger-resources/**",
             "/swagger-ui/**",
             "/webjars/**"
@@ -48,12 +48,12 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
         http.csrf()
                 .disable()
                 .authorizeHttpRequests()
-                .antMatchers("/login").permitAll()
+             /*   .antMatchers("/login").permitAll()
                 .antMatchers("/signup").permitAll()
                 .antMatchers("/home/**").permitAll()
                 .antMatchers("/admin/**").permitAll()
                 .antMatchers("/company/**").permitAll()
-                .antMatchers("/v3/api-docs").permitAll()
+                .antMatchers("/v3/api-docs").permitAll()*/
                 .antMatchers(PUBLIC_URLS).permitAll()
                 .anyRequest()
                 .authenticated()
