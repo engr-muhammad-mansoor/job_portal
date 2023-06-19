@@ -119,7 +119,7 @@ public class CompanyServiceImp {
             EmailRequestModel request=new EmailRequestModel();
             request.setTo(applyJob.getUser().getEmail());
             request.setMessage(isInterviewStatusExist.getMessage());
-            request.setSubject(applyJob.getPostJob().getCompany()+" for Application: "+ applyJob.getPostJob().getJob().getTitle());
+            request.setSubject(applyJob.getPostJob().getCompany().getName()+" for Application: "+ applyJob.getPostJob().getJob().getTitle());
             emailServiceImp.sendEmail(request);
             return "Interview Schedule Successfully";
         }

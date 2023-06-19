@@ -3,6 +3,7 @@ package com.example.JobPortal.controller;
 import com.example.JobPortal.model.AdminModel;
 import com.example.JobPortal.model.CompanyAdminModel;
 import com.example.JobPortal.model.CompanyModel;
+import com.example.JobPortal.model.ParseObjectModel;
 import com.example.JobPortal.service.implementation.AdminServiceImp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -45,18 +46,25 @@ public class AdminController {
                 .body(adminServiceImp.removeCompany(id));
 
     }
-    @PutMapping(path = "/update/{companyId}")
-    public ResponseEntity<String>updateCompany(@RequestBody CompanyModel companyModel,@PathVariable("companyId") Long id){
+    @PutMapping(path = "/update/company")
+    public ResponseEntity<String >updateCompany(@RequestBody CompanyModel companyModel){
         return ResponseEntity
                 .ok()
-                .body(adminServiceImp.updateCompanyDetails( companyModel,id));
+                .body(adminServiceImp.updateCompanyDetails(companyModel));
 
     }
-/*    @PutMapping(path = "/update/{UserId}")
-    public ResponseEntity<String>updateUser(@RequestBody CompanyAdminModel companyAdminModel,@PathVariable("companyId") Long id){
+    @DeleteMapping(path = "/remove/user")
+    public ResponseEntity<String>showJob(@RequestBody ParseObjectModel parseObjectModel){
         return ResponseEntity
                 .ok()
-                .body(adminServiceImp.updateUserDetails( companyModel,id));
+                .body(adminServiceImp.removeUser(parseObjectModel));
 
-    }*/
+    }
+    @PutMapping(path = "/update/user")
+    public ResponseEntity<String>updateUser(@RequestBody AdminModel adminModel){
+        return ResponseEntity
+                .ok()
+                .body(adminServiceImp.updateUserDetails(adminModel));
+
+    }
 }
