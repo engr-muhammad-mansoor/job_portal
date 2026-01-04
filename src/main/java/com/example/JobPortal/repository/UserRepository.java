@@ -12,6 +12,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     public User findUserByEmail(String incomingEmail);
     public User findUserById(long id);
+    public List<User> findUserByCompany_Id(long id);
     public User findByEmailIgnoreCaseAndPassword (String incomingEmail, String incomingPassword);
 
     public void deleteByCompany(Company company);

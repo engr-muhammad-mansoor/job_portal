@@ -3,15 +3,13 @@ package com.example.JobPortal.service.implementation;
 import com.example.JobPortal.entity.*;
 import com.example.JobPortal.model.*;
 import com.example.JobPortal.repository.*;
-import com.example.JobPortal.repository.InterviewstatusRepository;
-import com.example.JobPortal.util.ResumeUtil;
+import com.example.JobPortal.model.ParseObjectModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.mail.MessagingException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CompanyServiceImp {
@@ -27,15 +25,11 @@ public class CompanyServiceImp {
     @Autowired
     private PostJobRepository postJobRepository;
     @Autowired
-    private ApplyJobRepository applyJobRepository;
-    @Autowired
-    private InterviewRepository interviewRepository;
-    @Autowired
-    private InterviewstatusRepository interviewstatusRepository;
-    @Autowired
     private EmailServiceImp emailServiceImp;
     @Autowired
-    private ResumeRepository resumeRepository;
+    private SkillRepository skillRepository;
+    @Autowired
+    private InviteRepository inviteRepository;
 
     public String addCompanyUser(CompanyUserModel companyUserModel){
         User checkDetail=userRepository.findUserById(companyUserModel.getUserId());
@@ -54,6 +48,16 @@ public class CompanyServiceImp {
             userRepository.save(user);
             return "User add";
         }
+    }
+    public List<ViewUserModel> viewCompanyUser(ParseObjectModel parseObjectModel){
+        User user=userRepository.findUserById(parseObjectModel.getId());
+        List<User> listOfUser=userRepository.findUserByCompany_Id(user.getCompany().getId());
+        List<ViewUserModel> listOfUserModel=new ArrayList<>();
+        if (listOfUser!=null){
+            for (User user1:listOfUser) {
+                listOfUserModel.add(new ViewUserModel().assemble(user1));
+            }
+        }return listOfUserModel;
     }
     public String postNewJob(PostJobModel postJobModel)throws Exception{
         User checkUserDetail= userRepository.findUserById(postJobModel.getUserId());
@@ -87,44 +91,34 @@ public class CompanyServiceImp {
             throw new Exception("No Job Found");
         }
     }
-    public List<ListOfUsersApplyJobs> showUsersApplyJobs(ParseObjectModel parseObjectModel) throws Exception {
-        List<ApplyJob> listOfApplyJobs = applyJobRepository.findApplyJobByPostJob_job_Id(parseObjectModel.getId());
-        List<ListOfUsersApplyJobs> listOfUsersApplyJobs= new ArrayList<>();
-        if (listOfApplyJobs!=null ) {
-            for (ApplyJob applyJob : listOfApplyJobs) {
-                listOfUsersApplyJobs.add(new ListOfUsersApplyJobs().assemble(applyJob));
-            }
-            return listOfUsersApplyJobs;
-        }else{
-            throw new Exception("Something went wrong");
+    public List<ViewListOfCandidateModel> searchCandidate(SearchCandidateModel searchCandidateModel) throws Exception {
+        List<UserSkill> findUserSkill =skillRepository.findBySkillContainingIgnoreCase(searchCandidateModel.getSkillName());
+        List<ViewListOfCandidateModel> viewListOfCandidateModel=new ArrayList<>();
+        for (UserSkill userSkill : findUserSkill) {
+            viewListOfCandidateModel.add(new ViewListOfCandidateModel().assemble(userSkill));
         }
+        return viewListOfCandidateModel;
     }
-
-    public byte[] viewResume(long id) {
-        Optional<Resume> resume=resumeRepository.findById(id);
-        byte[] myResume= ResumeUtil.decompressImage(resume.get().getResumeData());
-        return myResume;
-    }
-    public String ScheduleInterview(InterviewModel interviewModel) throws MessagingException {
-        ApplyJob applyJob=applyJobRepository.findApplyJobById(interviewModel.getApplyJobId());
-        InterviewStatus isInterviewStatusExist =interviewstatusRepository.findInterviewStatusById(interviewModel.getInterviewStatusId());
-        Interview isInterviewExist=interviewRepository.findInterviewByApplyJob_IdAndInterviewStatus_id(interviewModel.getApplyJobId(),interviewModel.getInterviewStatusId());
-        if(isInterviewExist!=null){
-        return "Interview Already Schedule";
+    public String inviteUser(SendInviteModel sendInviteModel) throws MessagingException {
+        User user=userRepository.findUserById(sendInviteModel.getUserId());
+        Job job=jobRepository.findJobById(sendInviteModel.getJobId());
+        Invite checkinvite=inviteRepository.findInviteByUser_IdAndJob_Id(sendInviteModel.getUserId(),sendInviteModel.getJobId());
+        if (checkinvite!=null){
+            return "Invite Already Send";
         }else{
-            Interview interview=new Interview();
-            interview.setApplyJob(applyJob);
-            interview.setInterviewStatus(isInterviewStatusExist);
-            interviewRepository.save(interview);
+            Invite invite=new Invite();
+            invite.setUser(user);
+            invite.setJob(job);
+            inviteRepository.save(invite);
+            String message= job.getCompany().getName()+ " invite you for job please open this URL: www.google.com to Accept invitation" ;
             EmailRequestModel request=new EmailRequestModel();
-            request.setTo(applyJob.getUser().getEmail());
-            request.setMessage(isInterviewStatusExist.getMessage());
-            request.setSubject(applyJob.getPostJob().getCompany().getName()+" for Application: "+ applyJob.getPostJob().getJob().getTitle());
+            request.setTo(user.getEmail());
+            request.setSubject(job.getCompany().getName()+ " invite you for Application: " +job.getTitle());
+            request.setMessage(message);
             emailServiceImp.sendEmail(request);
-            return "Interview Schedule Successfully";
+            return "Invite Send Successfully";
         }
     }
-
 
 
 }

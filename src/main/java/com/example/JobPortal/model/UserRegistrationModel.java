@@ -2,7 +2,6 @@ package com.example.JobPortal.model;
 
 import com.example.JobPortal.entity.User;
 import lombok.Data;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Data
@@ -12,6 +11,7 @@ public class UserRegistrationModel {
     private String lastName;
     private String email;
     private String password;
+    private String CompanyName;
     private boolean status;
     BCryptPasswordEncoder bCryptPasswordEncoder =new BCryptPasswordEncoder();
     public User dissemble() {

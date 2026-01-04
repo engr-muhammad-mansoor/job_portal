@@ -39,9 +39,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
             "/v2/api-docs",
             "/login",
             "/signup",
-            "/home/**",
-            "/admin/**",
-            "/company/**",
+            "/feedback/**",
             "/swagger-resources/**",
             "/swagger-ui/**",
             "/webjars/**"
@@ -51,12 +49,6 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
         http.csrf()
                 .disable()
                 .authorizeHttpRequests()
-             /*   .antMatchers("/login").permitAll()
-                .antMatchers("/signup").permitAll()
-                .antMatchers("/home/**").permitAll()
-                .antMatchers("/admin/**").permitAll()
-                .antMatchers("/company/**").permitAll()
-                .antMatchers("/v3/api-docs").permitAll()*/
                 .antMatchers(PUBLIC_URLS).permitAll()
                 .anyRequest()
                 .authenticated()
@@ -66,9 +58,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         http.addFilterBefore(this.jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
     }
- /*antMatchers("/registration/login").permitAll()*/
-    /*.anyRequest()
-    .authenticated()*/
+
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
         auth.userDetailsService(this.customUserDetailsService).passwordEncoder(passwordEncoder());

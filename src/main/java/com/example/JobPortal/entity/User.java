@@ -1,15 +1,8 @@
 package com.example.JobPortal.entity;
-import com.example.JobPortal.repository.RoleRepository;
 import lombok.Data;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import javax.persistence.*;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Data
 @Entity
@@ -34,6 +27,10 @@ public class User {
     @JoinColumn(name = "Company_id")
     private Company company;
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)
-    private List<ApplyJob> applyJob;
+    private List<Candidate> candidate;
+    @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)
+    private List<UserSkill> userSkill;
+    @OneToMany(mappedBy = "user")
+    private List<Invite> invite;
 
 }

@@ -16,8 +16,6 @@ public class Company {
     private Long id;
     @Column(name = "name")
     private String name;
-    @Column(name = "description")
-    private String Description;
     @OneToMany(mappedBy = "company",cascade = CascadeType.ALL)
     private List<User> user;
     @OneToMany(mappedBy = "company",cascade = CascadeType.ALL)

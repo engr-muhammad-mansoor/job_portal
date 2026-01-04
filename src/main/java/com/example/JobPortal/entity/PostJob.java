@@ -18,8 +18,7 @@ public class PostJob {
     @ManyToOne
     @JoinColumn(name = "job_id")
     private Job job;
-    @OneToMany(mappedBy = "postJob",cascade = CascadeType.ALL)
-    private List<ApplyJob> applyJob;
+
 
 
 }

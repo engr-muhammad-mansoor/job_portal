@@ -31,5 +31,7 @@ public class Job {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "company_id")
     private Company company;
+    @OneToMany(mappedBy = "job")
+    private List<Invite> invite;
 
 }

@@ -30,11 +30,3 @@ public class RegistrationApiController {
     }
 
 }
-
-  /*   UserLoginModel loggedInUser = registrationServiceImp.isUserExist(request);
-        if (loggedInUser != null) {
-            return ResponseEntity.ok(loggedInUser);
-        } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
-    }*/

@@ -22,4 +22,10 @@ public class CompanyUserModel {
         user.setPassword(bCryptPasswordEncoder.encode(this.password));
         return user;
     }
+    public CompanyUserModel assemble(User user){
+        CompanyUserModel companyUserModel=new CompanyUserModel();
+        companyUserModel.setEmail(user.getEmail());
+        companyUserModel.setRole(user.getRole().getRoleName());
+        return companyUserModel;
+    }
 }
