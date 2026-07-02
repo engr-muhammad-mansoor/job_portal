@@ -53,8 +53,8 @@ Before running this application, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/job-portal.git
-cd job-portal
+git clone https://github.com/engr-muhammad-mansoor/job_portal.git
+cd job_portal
 ```
 
 ### 2. Database Setup
@@ -277,8 +277,8 @@ This project is open source and available under the MIT License.
 ## 👤 Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- GitHub: [@engr-muhammad-mansoor](https://github.com/engr-muhammad-mansoor)
+- LinkedIn: [engr-m-mansoor](https://www.linkedin.com/in/engr-m-mansoor)
 
 ## 🙏 Acknowledgments
 
